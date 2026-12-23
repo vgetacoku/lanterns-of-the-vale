@@ -162,7 +162,7 @@ footer { background: var(--night); padding: 34px 0 46px; color: var(--soft); }
 </div></section>
 <footer><div class="in"><p>Lanterns of the Vale is still in development, with a level cap of <span id="cap"></span> for now. Stats and drop chances come straight from the current game files and can change.</p></div></footer>
 
-<script src="data.js?v=ce74d558"></script>
+<script src="data.js?v=b6fac02f"></script>
 <script>
 {
 const CLASSES = [
@@ -193,8 +193,8 @@ const cap = s => s[0].toUpperCase() + s.slice(1);
 // One picture out of a sheet.
 const pic = (sheet, i, size, show = size) => {
 	if (i == null) return '';
-	const [across, down] = GAME.sheets[sheet], k = show / size;
-	return `<span class="px" style="width:${show}px;height:${show}px;background:url(art/${sheet}.webp) ${-(i % across) * size * k}px ${-Math.floor(i / across) * size * k}px / ${across * size * k}px ${down * size * k}px"></span>`;
+	const [across, down, stamp] = GAME.sheets[sheet], k = show / size;
+	return `<span class="px" style="width:${show}px;height:${show}px;background:url(art/${sheet}.webp?v=${stamp}) ${-(i % across) * size * k}px ${-Math.floor(i / across) * size * k}px / ${across * size * k}px ${down * size * k}px"></span>`;
 };
 
 $('cap').textContent = GAME.cap;
