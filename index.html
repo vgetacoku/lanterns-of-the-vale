@@ -77,11 +77,16 @@ nav a:first-child { font-family: Cinzel, serif; color: var(--gold); padding-left
 .places div { padding: 16px 0; border-top: 1px solid var(--line); scroll-margin-top: 80px; }
 .places div.on { border-top-color: var(--gold); }
 .places b { font: 700 18px/1.2 Cinzel, serif; color: var(--gold); } .places small { font-size: 15px; color: var(--coral); display: block; } .places p { color: var(--soft); }
-@media (max-width: 760px) { .map { overflow-x: auto; } .map > img { width: 900px; max-width: none; } .map .spot { left: calc(var(--x) * 9px); } .map::before, .map::after { display: none; } }
+.floor { padding: 0 clamp(16px, 4vw, 40px); margin: 34px auto 0; max-width: 1240px; } .floor h3 { font-size: 26px; color: var(--gold); } .floor p { color: var(--soft); }
+.map.deep { margin-top: 20px; } .map.deep::before { background: linear-gradient(var(--dusk), transparent); }
+@media (max-width: 760px) { .map { margin-top: 18px; } .map::before, .map::after { height: 26px; }
+	.spot { padding: 4px 6px 3px; border-radius: 6px; font-size: 10.5px; white-space: normal; text-align: center; width: max-content; max-width: 92px; } .spot small { font-size: 10.5px; white-space: nowrap; } .deep .spot { max-width: none; font-size: 13px; padding: 5px 9px 4px; } .deep .spot small { font-size: 13px; } }
 </style>
-<section id="world"><div class="in"><h2>Eleven regions, above and below</h2><p class="lead">Every region has its own map, built by hand, with fast travel crystals to unlock along the way. Four more towns and wilds lie under the Basin.</p></div>
+<section id="world"><div class="in"><h2>Eleven regions, above and below</h2><p class="lead">Every region has its own map, built by hand, with fast travel crystals to unlock along the way. Tap a name to read about it.</p></div>
 	<div class="map" id="map"><img src="art/map.jpg" width="2600" height="1900" alt="Map of the Vale, from Mirefen in the southwest to Blackglass Basin in the northeast"></div>
-	<div class="under"><div class="in places" id="places"></div></div>
+	<div class="under"><div class="floor"><h3>The Deep</h3><p>Under Blackglass Basin there is another country. The town of Deepwell is the way in, and Lowsky is as far down as anyone has gone.</p></div>
+	<div class="map deep" id="map-deep"><img src="art/deep.jpg" width="2000" height="1556" loading="lazy" alt="Map of the Deep, with Deepwell, Bellwalk, Silt Orchard and Lowsky"></div>
+	<div class="in places" id="places"></div></div>
 </section>
 
 <style>
@@ -182,7 +187,7 @@ footer { background: var(--night); padding: 34px 0 46px; color: var(--soft); }
 </div></section>
 <footer><div class="in"><p>Lanterns of the Vale is still in development, with a level cap of <span id="cap"></span> for now. Stats and drop chances come straight from the current game files and can change.</p></div></footer>
 
-<script src="data.js?v=5d37d0f4"></script>
+<script src="data.js?v=bf3623db"></script>
 <script>
 {
 const CLASSES = [
@@ -229,7 +234,7 @@ for (const [id, z] of Object.entries(GAME.zones)) {
 		document.querySelectorAll('.spot.on,.places .on').forEach(e => e.classList.remove('on'));
 		b.classList.add('on'); $('place-' + id).classList.add('on'); $('place-' + id).scrollIntoView({ block: 'center' });
 	};
-	$('map').append(b);
+	$(z.map === 'deep' ? 'map-deep' : 'map').append(b);
 }
 
 // Classes
