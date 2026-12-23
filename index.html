@@ -79,7 +79,7 @@ nav a:first-child { font-family: Cinzel, serif; color: var(--gold); padding-left
 .places b { font: 700 18px/1.2 Cinzel, serif; color: var(--gold); } .places small { font-size: 15px; color: var(--coral); display: block; } .places p { color: var(--soft); }
 @media (max-width: 760px) { .map { overflow-x: auto; } .map > img { width: 900px; max-width: none; } .map .spot { left: calc(var(--x) * 9px); } .map::before, .map::after { display: none; } }
 </style>
-<section id="world"><div class="in"><h2>Ten regions, above and below</h2><p class="lead">Every region is its own hand-built map, with fast travel crystals to unlock along the way. Three more towns and wilds lie under the Basin.</p></div>
+<section id="world"><div class="in"><h2>Ten regions, above and below</h2><p class="lead">Every region has its own map, built by hand, with fast travel crystals to unlock along the way. Three more towns and wilds lie under the Basin.</p></div>
 	<div class="map" id="map"><img src="art/map.jpg" width="2600" height="1900" alt="Map of the Vale, from Mirefen in the southwest to Blackglass Basin in the northeast"></div>
 	<div class="under"><div class="in places" id="places"></div></div>
 </section>
@@ -151,7 +151,7 @@ footer { background: var(--night); padding: 34px 0 46px; color: var(--soft); }
 		<article><div data-foe="Varkhul, the Cinderhorn"></div><div><h3>Varkhul, the Cinderhorn</h3><small>World boss in the Slag Basin, level 22</small><p>Everyone who fights rolls for their own loot, including the Cinderhorn Warplate and a 1% chance at the Slag Ram mount.</p></div></article>
 		<article><div data-foe="Mother Rotbloom"></div><div><h3>Hollow Roots</h3><small>Dungeon, levels 9 to 13</small><p>A cave west of Whisperwood Post. Mother Rotbloom can drop your class weapon, and it is guaranteed by your fifth clear.</p></div></article>
 		<article><div data-foe="The Glass Widow"></div><div><h3>Blackglass Cistern</h3><small>Dungeon, levels 23 to 26</small><p>Open the pressure valves and face the Dredgemaster, the Glass Widow and the First Vessel. Every clear gives the next piece of the Tidebound set.</p></div></article>
-		<article><div data-foe="The Ashen King"></div><div><h3>Assault on the Ashen Fortress</h3><small>Raid, 6 to 12 players</small><p>Defeat the Ashen King for a chance at his four-piece look. Pyrewing, a flying mount, has its own 5% roll.</p></div></article>
+		<article><div data-foe="The Ashen King"></div><div><h3>Assault on the Ashen Fortress</h3><small>Raid, 6 to 12 players</small><p>Defeat the Ashen King for a chance at all four pieces of his look. Pyrewing, a flying mount, has its own 5% roll.</p></div></article>
 		<article><div data-foe="The Drowned Sovereign"></div><div><h3>Sunken Vault</h3><small>Raid, at least 3 players</small><p>Unlock the wheels, recover the chest and escort it to the east boat. Whoever carries it cannot fight.</p></div></article>
 	</div>
 	<div class="list">
@@ -239,7 +239,7 @@ const card = i => {
 for (const i of GAME.items) i.find = [i.name, i.type, i.slot, i.rarity, i.desc, i.effect, ...(i.source), ...(i.stats || []).map(s => s[0]), ...(i.classes || [])].join(' ').toLowerCase();
 let shown = 24;
 function showItems() {
-	const words = $('q').value.toLowerCase().split(/\s+/).filter(Boolean), slot = $('slot').value, rarity = $('rarity').value.toLowerCase(), who = $('who').value.toLowerCase(), kind = $('kind').value;
+	const words = $('q').value.toLowerCase().split(/[\s-]+/).filter(Boolean), slot = $('slot').value, rarity = $('rarity').value.toLowerCase(), who = $('who').value.toLowerCase(), kind = $('kind').value;
 	const list = GAME.items.filter(i => words.every(w => i.find.includes(w)) && (!slot || i.slot === slot) && (!rarity || (!i.look && i.rarity === rarity)) && (!who || !i.classes || i.classes.includes(who)) && (!kind || (kind === 'look') === !!i.look));
 	$('count').textContent = list.length + (list.length === 1 ? ' item' : ' items');
 	$('cards').innerHTML = list.slice(0, shown).map(card).join('') || '<p class="none">Nothing matches. Try fewer filters.</p>';
