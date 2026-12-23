@@ -57,7 +57,7 @@ nav a:first-child { font-family: Cinzel, serif; color: var(--gold); padding-left
 <nav><div class="in"><a href="#top">Lanterns of the Vale</a><a href="#world">World</a><a href="#classes">Classes</a><a href="#items">Items</a><a href="#enemies">Enemies</a><a href="#adventures">Adventures</a></div></nav>
 <section id="top"><div class="in">
 	<h1><img src="art/title.webp" width="900" height="450" alt="Lanterns of the Vale"></h1>
-	<div><p>An online fantasy RPG made in BYOND. Pick a class, light your way through the Vale and find out what woke beneath it.</p>
+	<div><p>An online fantasy RPG on BYOND. Pick a class, fight your way through the Vale and find out what woke beneath it.</p>
 	<div class="go"><a href="#classes">Choose a class</a><a href="#items">Browse the items</a></div></div>
 </div></section>
 
@@ -79,7 +79,7 @@ nav a:first-child { font-family: Cinzel, serif; color: var(--gold); padding-left
 .places b { font: 700 18px/1.2 Cinzel, serif; color: var(--gold); } .places small { font-size: 15px; color: var(--coral); display: block; } .places p { color: var(--soft); }
 @media (max-width: 760px) { .map { overflow-x: auto; } .map > img { width: 900px; max-width: none; } .map .spot { left: calc(var(--x) * 9px); } .map::before, .map::after { display: none; } }
 </style>
-<section id="world"><div class="in"><h2>Ten regions, above and below</h2><p class="lead">Every region has its own map, built by hand, with fast travel crystals to unlock along the way. Three more towns and wilds lie under the Basin.</p></div>
+<section id="world"><div class="in"><h2>Ten regions, above and below</h2><p class="lead">Every region has its own map, built by hand, with fast travel crystals to unlock along the way. Three more towns and wilds lie under the Basin, and a new one is on the way.</p></div>
 	<div class="map" id="map"><img src="art/map.jpg" width="2600" height="1900" alt="Map of the Vale, from Mirefen in the southwest to Blackglass Basin in the northeast"></div>
 	<div class="under"><div class="in places" id="places"></div></div>
 </section>
@@ -162,7 +162,7 @@ footer { background: var(--night); padding: 34px 0 46px; color: var(--soft); }
 </div></section>
 <footer><div class="in"><p>Lanterns of the Vale is still in development, with a level cap of <span id="cap"></span> for now. Stats and drop chances come straight from the current game files and can change.</p></div></footer>
 
-<script src="data.js"></script>
+<script src="data.js?v=3"></script>
 <script>
 {
 const CLASSES = [
@@ -183,7 +183,8 @@ const ABOUT = {
 	blackglass: 'Toll roads and sluices around a great reservoir, with the Cistern underneath.',
 	deepwell: 'A town built underground, with its own shops, forge and vault.',
 	bellwalk: 'Hanging walkways and old machinery, where the Lamplighter still makes his rounds.',
-	silt_orchard: 'A drowned grove of glowing trees and strange music.'
+	silt_orchard: 'A drowned grove of glowing trees and strange music.',
+	lowsky: 'A floor of glass and salt with stars underneath it. The stair down from Silt Orchard is still sealed.'
 };
 const RARITY = { common: '#c3cbd9', uncommon: '#6fdc7a', rare: '#6cb4ff', epic: '#c48bff', legendary: '#ffb04d' };
 const $ = id => document.getElementById(id);
