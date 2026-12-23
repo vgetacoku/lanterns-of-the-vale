@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lanterns of the Vale</title>
+<meta name="description" content="An online fantasy RPG with six classes, a searchable item codex, a world map and every boss.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%23f2c86e' d='M6 1h4v1H6zM5 2h1v2H5zM10 2h1v2h-1zM4 4h8v1H4zM4 12h8v1H4zM5 13h6v1H5z'/%3E%3Cpath fill='%23172a52' d='M4 5h1v7H4zM11 5h1v7h-1z'/%3E%3Cpath fill='%23f59a86' d='M5 5h6v7H5z'/%3E%3Cpath fill='%23fff3c4' d='M7 7h2v4H7z'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://vgetacoku.github.io/lanterns-of-the-vale/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lanterns of the Vale">
+<meta property="og:description" content="An online fantasy RPG with six classes, a searchable item codex, a world map and every boss.">
+<meta property="og:url" content="https://vgetacoku.github.io/lanterns-of-the-vale/">
+<meta property="og:image" content="https://vgetacoku.github.io/lanterns-of-the-vale/art/dusk.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f1a33">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<style>
+:root { color-scheme: dark; --night: #0f1a33; --dusk: #172a52; --lake: #21406f; --gold: #f2c86e; --coral: #f59a86; --ink: #edf2fb; --soft: #b6c4de; --line: rgba(182,196,222,.2); }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 66px; }
+body { margin: 0; background: var(--night); color: var(--ink); font: 17px/1.5 "Alegreya Sans", "Segoe UI", sans-serif; overflow-x: clip; }
+h1, h2, h3 { font-family: Cinzel, Georgia, serif; font-weight: 700; line-height: 1.1; margin: 0; color: var(--gold); text-wrap: balance; }
+h2 { font-size: clamp(30px, 5vw, 46px); }
+h3 { font-size: 20px; }
+p { margin: 0; }
+a { color: inherit; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--coral); outline-offset: 2px; }
+.in { max-width: 1240px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); }
+section { padding: clamp(56px, 8vw, 96px) 0; }
+.lead { color: var(--soft); font-size: 19px; max-width: 62ch; margin-top: 12px; }
+.px { image-rendering: pixelated; display: block; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<style>
+nav { position: sticky; top: 0; z-index: 9; background: rgba(15,26,51,.94); border-bottom: 1px solid var(--line); }
+nav .in { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+nav a { flex: none; padding: 0 14px; line-height: 54px; text-decoration: none; font-weight: 700; color: var(--soft); }
+nav a:hover, nav a.on { color: var(--gold); }
+nav a:first-child { font-family: Cinzel, serif; color: var(--gold); padding-left: 0; }
+@media (max-width: 640px) { nav a:first-child { display: none; } nav .in { padding: 0 4px; } }
+#top { position: relative; padding: 0; min-height: min(820px, 92vh); display: flex; flex-direction: column; background: #0d1730 url(art/dusk.jpg) center 62% / cover; }
+#top::after { content: ""; position: absolute; inset: auto 0 0; height: 42%; background: linear-gradient(transparent, var(--night)); }
+#top .in { position: relative; z-index: 1; width: 100%; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 24px; padding-top: 3vh; padding-bottom: 36px; text-align: center; }
+#top h1 img { display: block; width: min(660px, 90vw); height: auto; }
+#top p { font-size: clamp(19px, 2.4vw, 24px); max-width: 34ch; margin: 0 auto 18px; text-shadow: 0 2px 10px #0a1226, 0 0 30px #0a1226; text-wrap: balance; }
+.go { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.go a { padding: 12px 26px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 19px; background: var(--gold); color: #26190a; }
+.go a + a { background: rgba(15,26,51,.8); color: var(--ink); box-shadow: inset 0 0 0 1px var(--gold); }
+.go a:hover { background: #ffe2a0; color: #26190a; }
+</style>
+<nav><div class="in"><a href="#top">Lanterns of the Vale</a><a href="#world">World</a><a href="#classes">Classes</a><a href="#items">Items</a><a href="#enemies">Enemies</a><a href="#adventures">Adventures</a></div></nav>
+<section id="top"><div class="in">
+	<h1><img src="art/title.webp" width="900" height="450" alt="Lanterns of the Vale"></h1>
+	<div><p>An online fantasy RPG made in BYOND. Pick a class, light your way through the Vale and find out what woke beneath it.</p>
+	<div class="go"><a href="#classes">Choose a class</a><a href="#items">Browse the items</a></div></div>
+</div></section>
+
+<style>
+#world { padding-bottom: 0; }
+.map { position: relative; margin-top: 30px; }
+.map > img { display: block; width: 100%; height: auto; }
+.map::before, .map::after { content: ""; position: absolute; z-index: 1; left: 0; right: 0; height: 90px; pointer-events: none; }
+.map::before { top: 0; background: linear-gradient(var(--night), transparent); }
+.map::after { bottom: 0; background: linear-gradient(transparent, var(--dusk)); }
+.spot { position: absolute; left: calc(var(--x) * 1%); z-index: 2; transform: translate(-50%, -50%); padding: 7px 13px 6px; border: 1px solid rgba(242,200,110,.65); border-radius: 8px; background: rgba(13,22,44,.88); font: 700 15px/1.15 Cinzel, serif; color: var(--gold); white-space: nowrap; }
+.spot small { display: block; font: 500 14px/1.2 "Alegreya Sans", sans-serif; color: var(--ink); }
+.spot:hover, .spot.on { background: var(--gold); color: #26190a; } .spot:hover small, .spot.on small { color: #26190a; }
+.under { background: var(--dusk); padding: 26px 0 clamp(56px, 8vw, 96px); }
+.places { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 14px 36px; }
+.places img { display: block; width: 100%; height: auto; aspect-ratio: 2; object-fit: cover; border-radius: 8px; margin-bottom: 12px; }
+.places div { padding: 16px 0; border-top: 1px solid var(--line); scroll-margin-top: 80px; }
+.places div.on { border-top-color: var(--gold); }
+.places b { font: 700 18px/1.2 Cinzel, serif; color: var(--gold); } .places small { font-size: 15px; color: var(--coral); display: block; } .places p { color: var(--soft); }
+@media (max-width: 760px) { .map { overflow-x: auto; } .map > img { width: 900px; max-width: none; } .map .spot { left: calc(var(--x) * 9px); } .map::before, .map::after { display: none; } }
+</style>
+<section id="world"><div class="in"><h2>Ten regions, above and below</h2><p class="lead">Every region is its own hand-built map, with fast travel crystals to unlock along the way. Three more towns and wilds lie under the Basin.</p></div>
+	<div class="map" id="map"><img src="art/map.jpg" width="2600" height="1900" alt="Map of the Vale, from Mirefen in the southwest to Blackglass Basin in the northeast"></div>
+	<div class="under"><div class="in places" id="places"></div></div>
+</section>
+
+<style>
+#classes { background: var(--night); }
+.pick { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin: 28px 0 0; }
+.pick button { background: none; border: 0; border-radius: 12px; padding: 12px 4px; font: 700 16px Cinzel, serif; color: var(--soft); }
+.pick img { display: block; width: min(108px, 90%); height: auto; margin: 0 auto 8px; opacity: .72; transition: opacity .15s, transform .15s; }
+.pick button:hover img, .pick .on img { opacity: 1; transform: scale(1.06); }
+.pick .on { color: var(--c); background: color-mix(in srgb, var(--c) 16%, transparent); }
+.hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 20px 56px; margin-top: 26px; padding-top: 28px; border-top: 2px solid var(--c); }
+.hero h3 { font-size: 34px; color: var(--c); } .hero .say { font-size: 20px; margin: 10px 0 18px; color: var(--ink); }
+.bars { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 7px 14px; align-items: center; }
+.bars i { display: block; height: 10px; border-radius: 5px; background: linear-gradient(90deg, var(--c) var(--v), rgba(182,196,222,.16) var(--v)); }
+.how p { padding: 9px 0; color: var(--soft); } .how b { color: var(--ink); }
+.skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 350px), 1fr)); gap: 18px 32px; margin-top: 16px; }
+.skill { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px; }
+.skill b { font-size: 18px; } .skill small { display: block; font-size: 15px; color: var(--c); } .skill p { font-size: 16px; line-height: 1.4; color: var(--soft); }
+.school { margin: 34px 0 0; color: var(--c); }
+@media (max-width: 760px) { .pick { grid-template-columns: repeat(3, minmax(0, 1fr)); } .hero { grid-template-columns: minmax(0, 1fr); } }
+</style>
+<section id="classes"><div class="in"><h2>Six classes</h2><p class="lead">Each one has its own weapon, skill tree, quests and gear. You can make more than one character.</p>
+	<div class="pick" id="pick" role="tablist"></div><div id="class"></div></div></section>
+
+<style>
+#items { background: var(--dusk); }
+.find { display: grid; grid-template-columns: minmax(0, 2fr) repeat(4, minmax(0, 1fr)); gap: 10px; margin: 26px 0 12px; }
+.find input, .find select { width: 100%; height: 46px; padding: 0 14px; border-radius: 8px; border: 1px solid rgba(182,196,222,.35); background: var(--night); }
+.count { color: var(--soft); margin-bottom: 14px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 12px; }
+.card { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 4px 14px; align-content: start; padding: 14px; border-radius: 10px; background: var(--night); }
+.pic { width: 76px; height: 76px; border-radius: 8px; display: grid; place-items: center; background: color-mix(in srgb, var(--r) 20%, #0a1226); box-shadow: inset 0 0 0 1px var(--r); }
+.card h3 { font: 700 18px/1.15 "Alegreya Sans", sans-serif; color: var(--r); } .card small { font-size: 15px; color: var(--soft); display: block; line-height: 1.35; }
+.card .stats { font-weight: 700; } .card .more { grid-column: 1 / -1; font-size: 16px; line-height: 1.38; }
+.card .fx { color: #9fe3a5; } .card .from { color: var(--coral); }
+#more { display: block; margin: 22px auto 0; padding: 12px 28px; border-radius: 8px; border: 1px solid var(--gold); background: none; color: var(--gold); font-weight: 700; }
+#more[hidden] { display: none; }
+.none { padding: 40px 0; font-size: 19px; }
+@media (max-width: 860px) { .find { grid-template-columns: repeat(2, minmax(0, 1fr)); } .find input { grid-column: 1 / -1; } .find input, .find select { font-size: 16px; } }
+</style>
+<section id="items"><div class="in"><h2>Item codex</h2><p class="lead">Every piece of gear and every appearance you can earn right now, with its bonuses and where to get it.</p>
+	<div class="find"><input id="q" type="search" placeholder="Search items, bonuses or bosses" aria-label="Search items">
+	<select id="slot" aria-label="Slot"></select><select id="rarity" aria-label="Rarity"></select><select id="who" aria-label="Class"></select><select id="kind" aria-label="Type"><option value="">Gear and looks</option><option value="gear">Gear</option><option value="look">Appearances</option></select></div>
+	<p class="count" id="count" aria-live="polite"></p><div class="cards" id="cards"></div><button id="more" hidden></button></div></section>
+
+<style>
+#enemies { background: var(--night); }
+.zone { margin-top: 38px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.foes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(46%, 168px), 1fr)); gap: 20px 16px; margin-top: 16px; }
+.foe { text-align: center; line-height: 1.25; } .foe .px { margin: 0 auto 8px; max-width: 100%; } .foe b { display: block; font-size: 18px; } .foe small { display: block; font-size: 15px; color: var(--soft); }
+.foe.boss b { color: var(--gold); } .foe .from { color: var(--coral); }
+</style>
+<section id="enemies"><div class="in"><h2>Enemies and bosses</h2><p class="lead">They guard, dodge, use heavy attacks and have skills of their own. Bosses are in gold, with their gear drops underneath.</p><div id="foes"></div></div></section>
+
+<style>
+#adventures { background: linear-gradient(var(--lake), var(--dusk)); }
+.big { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 28px; }
+.big article { padding: 26px; border-radius: 12px; background: rgba(13,22,44,.62); display: grid; grid-template-columns: 144px minmax(0, 1fr); gap: 8px 22px; align-items: center; }
+.big h3 { font-size: 25px; } .big small { display: block; font-size: 16px; color: var(--coral); font-weight: 700; margin: 2px 0 8px; } .big p { color: var(--ink); }
+.list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 8px 48px; margin-top: 40px; }
+.list > div > h3 { padding-bottom: 10px; border-bottom: 1px solid var(--line); } .list dl { margin: 0; } .list dt { font-weight: 700; margin-top: 14px; font-size: 18px; } .list dd { margin: 0; color: var(--soft); }
+footer { background: var(--night); padding: 34px 0 46px; color: var(--soft); }
+@media (max-width: 860px) { .big { grid-template-columns: minmax(0, 1fr); } } @media (max-width: 480px) { .big article { grid-template-columns: minmax(0, 1fr); } }
+</style>
+<section id="adventures"><div class="in"><h2>What there is to do</h2>
+	<div class="big">
+		<article><div data-foe="The Hollow Commander"></div><div><h3>The Hollow March</h3><small>World event in Haven Vale, any level</small><p>Every 45 minutes the dead march on Haven. Hold the gates, repair the barricades and bring down the Hollow Commander. Healing and repairs count toward your rank too.</p></div></article>
+		<article><div data-foe="Varkhul, the Cinderhorn"></div><div><h3>Varkhul, the Cinderhorn</h3><small>World boss in the Slag Basin, level 22</small><p>Everyone who fights rolls for their own loot, including the Cinderhorn Warplate and a 1% chance at the Slag Ram mount.</p></div></article>
+		<article><div data-foe="Mother Rotbloom"></div><div><h3>Hollow Roots</h3><small>Dungeon, levels 9 to 13</small><p>A cave west of Whisperwood Post. Mother Rotbloom can drop your class weapon, and it is guaranteed by your fifth clear.</p></div></article>
+		<article><div data-foe="The Glass Widow"></div><div><h3>Blackglass Cistern</h3><small>Dungeon, levels 23 to 26</small><p>Open the pressure valves and face the Dredgemaster, the Glass Widow and the First Vessel. Every clear gives the next piece of the Tidebound set.</p></div></article>
+		<article><div data-foe="The Ashen King"></div><div><h3>Assault on the Ashen Fortress</h3><small>Raid, 6 to 12 players</small><p>Defeat the Ashen King for a chance at his four-piece look. Pyrewing, a flying mount, has its own 5% roll.</p></div></article>
+		<article><div data-foe="The Drowned Sovereign"></div><div><h3>Sunken Vault</h3><small>Raid, at least 3 players</small><p>Unlock the wheels, recover the chest and escort it to the east boat. Whoever carries it cannot fight.</p></div></article>
+	</div>
+	<div class="list">
+		<div><h3>More raids and PvP</h3><dl><dt>Siege of the Fallen Watch</dt><dd>Defend the gates through three waves. Keep both intact for bonus rewards.</dd><dt>Emberrock Mine Rescue</dt><dd>Bring four trapped miners out alive. Your payout grows with every one you save.</dd><dt>Outpost Clash</dt><dd>Azure against Crimson. Hold outposts, bring Lumen to your font to summon a Vale Brute, and race to 1,000 points.</dd></dl></div>
+		<div><h3>Seven trades</h3><dl><dt>Gathering</dt><dd>Fishing, Woodcutting and Mining. Copper veins are not on the map, so explore to find them.</dd><dt>Crafting</dt><dd>Blacksmithing, Alchemy and Jewelcrafting make weapons, armor, potions and gems for your gear.</dd><dt>Salvaging</dt><dd>Turn what regional monsters leave behind into useful supplies.</dd></dl></div>
+		<div><h3>Between fights</h3><dl><dt>Wardrobe</dt><dd>Wear any look you have collected over your real gear without losing its bonuses.</dd><dt>Guilds</dt><dd>Start or join a guild, share a bank and build up your own stronghold.</dd><dt>Mounts and companions</dt><dd>Ride across the Vale, sail your own skiff and bring a pet along.</dd></dl></div>
+	</div>
+</div></section>
+<footer><div class="in"><p>Lanterns of the Vale is still in development, with a level cap of <span id="cap"></span> for now. Stats and drop chances come straight from the current game files and can change.</p></div></footer>
+
+<script src="data.js"></script>
+<script>
+{
+const CLASSES = [
+	{"id": "warrior", "name": "Warrior", "role": "Frontline tank", "color": "#ff6a4e", "title": "Shield of the Neighborhood", "tag": "Somebody has to stand in the doorway when trouble comes.", "stat": "Strength", "ratings": [["Damage", 3], ["Range", 1], ["Control", 3], ["Survival", 5], ["Mobility", 2]], "plays": [["Heavy steel.", "Warriors start with a longsword and a kite shield. The blade hits hard and scales with Strength."], ["Hold the line.", "Vitality gives health and defense. Hold the shield up to stop hits from the front, and attack while blocking to Shield Bash."], ["Draw the fight.", "War Cry taunts every enemy nearby so they attack you instead of your party."], ["Hard to bring down.", "Unbreakable turns your skin to stone when your health runs low."]]},
+	{"id": "blademaster", "name": "Blademaster", "role": "Sword duelist", "color": "#7f9cff", "title": "Master of the Drawn Blade", "tag": "One draw, one cut, and the sword is back in its sheath.", "stat": "Strength", "ratings": [["Damage", 5], ["Range", 2], ["Control", 3], ["Survival", 3], ["Mobility", 5]], "plays": [["One perfect cut.", "Blademasters start with a greatsword, and skills cost stamina, not mana. Open with Iaido Strike at full stamina and every cut it leaves is a critical hit."], ["Chain your cuts.", "Flurry launches an enemy into the air and slams it back down, and Bladestorm Focus makes your swings faster with every hit."], ["Never stand still.", "Phantom Step dashes you through a whole line of enemies, and nothing can touch you on the way."], ["Turn their attack around.", "Riposte parries the next hit and answers with a counter that always crits."]]},
+	{"id": "rogue", "name": "Rogue", "role": "Agile assassin", "color": "#4fd1c5", "title": "Shadow of the Back Alleys", "tag": "The best way through a locked door is to never be seen at it.", "stat": "Dexterity", "ratings": [["Damage", 4], ["Range", 1], ["Control", 2], ["Survival", 2], ["Mobility", 5]], "plays": [["Two blades, two hits.", "Rogues start with a pair of daggers. They strike twice with every swing and scale with Dexterity."], ["Built on critical hits.", "Dexterity raises both your critical chance and critical damage."], ["Hit and fade.", "Light on their feet, rogues dart in, strike and slip away."]]},
+	{"id": "archer", "name": "Archer", "role": "Ranged marksman", "color": "#9bd65a", "title": "Eye on the Rooftops", "tag": "Patience, a steady hand, and a long way down.", "stat": "Dexterity and Agility", "ratings": [["Damage", 4], ["Range", 5], ["Control", 3], ["Survival", 2], ["Mobility", 4]], "plays": [["Strike from afar.", "Archers start with a Hunter's Bow. Every attack looses an arrow at your target from up to 8 tiles away, and skills cost stamina, not mana."], ["Control the field.", "Pinning Arrow roots an enemy in place, Volley rains arrows on a whole pack, and Disengage flips you out of reach."], ["Make every shot count.", "Dexterity raises your arrow damage and crits. Hunter's Mark makes your prey take more damage from the whole party."]]},
+	{"id": "mage", "name": "Mage", "role": "Ranged spellcaster", "color": "#6fb8ff", "title": "Scholar of the Arcane Schools", "tag": "Magic is never made. It is only borrowed, and the storm lends the most.", "stat": "Intellect", "ratings": [["Damage", 5], ["Range", 5], ["Control", 3], ["Survival", 2], ["Mobility", 2]], "plays": [["Fight from a distance.", "Your spells reach up to 8 tiles. Lock a target, keep your space and let the lightning do the work."], ["Mana is your fuel.", "Every spell costs mana, which refills on its own over time. Intellect raises both your mana pool and how fast it comes back."], ["Spell power makes it hurt.", "Your level, your Intellect and the staff in your hand all add spell power, and every spell scales with it. Spells can land critical hits too."], ["Weave your hits together.", "Lightning leaves a Static Charge on its target. Your next hit on that enemy, spell or staff swing, sets it off for bonus damage."]]},
+	{"id": "cleric", "name": "Cleric", "role": "Holy healer", "color": "#ffd36a", "title": "Keeper of the Sunlit Chapel", "tag": "Every fight is won by whoever is still standing. Make sure it is your friends.", "stat": "Intellect", "ratings": [["Damage", 2], ["Range", 4], ["Control", 3], ["Survival", 4], ["Mobility", 2]], "plays": [["Mend your allies.", "Clerics start with a Holy Staff. Heal party members from range with Holy Light, or the whole party at once inside Sanctuary."], ["Protect the party.", "Sacred Shield wraps the whole party in domes of light that soak up hits, and Purify clears what ails them. Hold Shift to cast a heal or shield on yourself."], ["Holy light hurts too.", "When nobody needs healing, Smite enemies and the light flows back to your most hurt ally. Intellect powers both your heals and your smites."]]}
+];
+const ABOUT = {
+	haven: 'The starting valley, with the town of Haven, Sunfield Farms and Mirror Lake.',
+	whisperwood: 'A dark forest full of wolves and spiders. The Hollow Roots dungeon is to the west.',
+	mirefen: 'A swamp under green fog, home to toads, leeches and the Bog Witch.',
+	emberrock: 'Black rock and lava. Bandits and imps hold the camps, and Varkhul waits in the Slag Basin.',
+	fallen_watch: 'A ruined keep where the old watchmen never stopped patrolling.',
+	tidebreak: 'Islands and open sea. Earn a skiff and sail out to the wreck.',
+	blackglass: 'Toll roads and sluices around a great reservoir, with the Cistern underneath.',
+	deepwell: 'A town built underground, with its own shops, forge and vault.',
+	bellwalk: 'Hanging walkways and old machinery, where the Lamplighter still makes his rounds.',
+	silt_orchard: 'A drowned grove of glowing trees and strange music.'
+};
+const RARITY = { common: '#c3cbd9', uncommon: '#6fdc7a', rare: '#6cb4ff', epic: '#c48bff', legendary: '#ffb04d' };
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const cap = s => s[0].toUpperCase() + s.slice(1);
+// One picture out of a sheet.
+const pic = (sheet, i, size, show = size) => {
+	if (i == null) return '';
+	const [across, down] = GAME.sheets[sheet], k = show / size;
+	return `<span class="px" style="width:${show}px;height:${show}px;background:url(art/${sheet}.webp) ${-(i % across) * size * k}px ${-Math.floor(i / across) * size * k}px / ${across * size * k}px ${down * size * k}px"></span>`;
+};
+
+$('cap').textContent = GAME.cap;
+
+// World
+for (const [id, z] of Object.entries(GAME.zones)) {
+	$('places').insertAdjacentHTML('beforeend', `<div id="place-${id}"><img src="art/place-${id}.jpg" width="900" height="450" loading="lazy" alt="${esc(z.name)} in the game"><b>${esc(z.name)}</b><small>${esc(z.levels)}</small><p>${ABOUT[id] || ''}</p></div>`);
+	if (z.x == null) continue;
+	const b = document.createElement('button');
+	b.className = 'spot'; b.style.cssText = `top:${z.y}%;--x:${z.x}`; b.innerHTML = `${esc(z.name)}<small>${esc(z.levels)}</small>`;
+	b.onclick = () => {
+		document.querySelectorAll('.spot.on,.places .on').forEach(e => e.classList.remove('on'));
+		b.classList.add('on'); $('place-' + id).classList.add('on'); $('place-' + id).scrollIntoView({ block: 'center' });
+	};
+	$('map').append(b);
+}
+
+// Classes
+const cost = s => [s.passive ? 'Passive' : '', s.cooldown ? s.cooldown + 's cooldown' : '', s.mana ? s.mana + ' mana' : '', s.stamina ? s.stamina + ' stamina' : ''].filter(Boolean).join(', ');
+const skillRows = list => '<div class="skills">' + list.map(s => `<div class="skill">${pic('skills', s.art, 64) || '<span></span>'}<div><b>${esc(s.name)}</b><small>${cost(s)}</small><p>${esc(s.desc)}</p></div></div>`).join('') + '</div>';
+function showClass(id) {
+	const c = CLASSES.find(c => c.id === id), all = GAME.skills[id] || [], schools = [...new Set(all.map(s => s.school))];
+	document.querySelectorAll('#pick button').forEach(b => { b.classList.toggle('on', b.dataset.id === id); b.setAttribute('aria-selected', b.dataset.id === id); });
+	$('class').style.setProperty('--c', c.color);
+	$('class').innerHTML = `<div class="hero"><div><h3>${esc(c.title)}</h3><p class="say">${esc(c.tag)}</p><div class="bars">${c.ratings.map(([n, v]) => `<span>${n}</span><i style="--v:${v * 20}%" title="${v} out of 5"></i>`).join('')}<span>Main stat</span><b>${esc(c.stat)}</b></div></div>
+		<div class="how">${c.plays.map(([a, b]) => `<p><b>${esc(a)}</b> ${esc(b)}</p>`).join('')}</div></div>` +
+		(schools.length > 1 ? schools.map(k => `<h3 class="school">${k || 'Magic'}</h3>` + skillRows(all.filter(s => s.school === k))).join('') : `<h3 class="school">${all.length} skills</h3>` + skillRows(all));
+}
+for (const c of CLASSES) $('pick').insertAdjacentHTML('beforeend', `<button role="tab" data-id="${c.id}" style="--c:${c.color}"><img src="art/${c.id}.webp" width="134" height="134" alt="">${c.name}</button>`);
+$('pick').onclick = e => { const b = e.target.closest('button'); if (b) showClass(b.dataset.id); };
+showClass('warrior');
+
+// Items
+const fill = (id, first, list) => $(id).innerHTML = `<option value="">${first}</option>` + list.map(v => `<option>${v}</option>`).join('');
+fill('slot', 'All slots', ['Main hand', 'Off hand', 'Head', 'Chest', 'Legs', 'Feet', 'Ring', 'Trinket', 'Scarf']);
+fill('rarity', 'All rarities', Object.keys(RARITY).filter(r => GAME.items.some(i => i.rarity === r)).map(cap));
+fill('who', 'All classes', CLASSES.map(c => c.name));
+const card = i => {
+	const sub = [i.look ? 'Appearance' : cap(i.rarity), i.type || i.slot, i.level ? 'Level ' + i.level : ''].filter(Boolean).join(', ');
+	return `<article class="card" style="--r:${i.look ? '#f59a86' : RARITY[i.rarity]}"><div class="pic">${pic('items', i.art, 72)}</div><div><h3>${esc(i.name)}</h3><small>${sub}</small>${i.classes ? `<small>${i.classes.map(cap).join(', ')} only</small>` : ''}${i.stats && i.stats.length ? `<small class="stats">${i.stats.map(([n, v]) => '+' + v + ' ' + n).join(', ')}</small>` : ''}</div>
+	<div class="more">${i.effect ? `<div class="fx">${esc(i.effect)}</div>` : ''}<div class="from">${i.source.map(esc).join('<br>')}</div></div></article>`;
+};
+for (const i of GAME.items) i.find = [i.name, i.type, i.slot, i.rarity, i.desc, i.effect, ...(i.source), ...(i.stats || []).map(s => s[0]), ...(i.classes || [])].join(' ').toLowerCase();
+let shown = 24;
+function showItems() {
+	const words = $('q').value.toLowerCase().split(/\s+/).filter(Boolean), slot = $('slot').value, rarity = $('rarity').value.toLowerCase(), who = $('who').value.toLowerCase(), kind = $('kind').value;
+	const list = GAME.items.filter(i => words.every(w => i.find.includes(w)) && (!slot || i.slot === slot) && (!rarity || (!i.look && i.rarity === rarity)) && (!who || !i.classes || i.classes.includes(who)) && (!kind || (kind === 'look') === !!i.look));
+	$('count').textContent = list.length + (list.length === 1 ? ' item' : ' items');
+	$('cards').innerHTML = list.slice(0, shown).map(card).join('') || '<p class="none">Nothing matches. Try fewer filters.</p>';
+	$('more').hidden = list.length <= shown; $('more').textContent = 'Show all ' + list.length;
+}
+const again = () => { shown = 24; showItems(); };
+$('q').oninput = again; for (const id of ['slot', 'rarity', 'who', 'kind']) $(id).onchange = again;
+$('more').onclick = () => { shown = Infinity; showItems(); };
+showItems();
+
+// Enemies
+const order = [...Object.values(GAME.zones).map(z => z.name), 'World boss', 'Hollow March', 'Hollow Roots', 'Blackglass Cistern', 'Ashen Fortress', 'Sunken Vault'];
+for (const place of order) {
+	const list = GAME.foes.filter(f => f.place === place).sort((a, b) => a.boss - b.boss);
+	if (list.length) $('foes').insertAdjacentHTML('beforeend', `<h3 class="zone">${esc(place)}</h3><div class="foes">` + list.map(f => {
+		const lv = f.level ? 'Level ' + (f.level[1] && f.level[1] !== f.level[0] ? f.level.join(' to ') : f.level[0]) : 'World event';
+		return `<div class="foe${f.boss ? ' boss' : ''}">${pic('foes', f.art, 144)}<b>${esc(f.name)}</b><small>${lv}</small>${f.drops.map(([n, c]) => `<small class="from">${esc(n)}, ${c}%</small>`).join('')}</div>`;
+	}).join('') + '</div>');
+}
+document.querySelectorAll('[data-foe]').forEach(e => { const f = GAME.foes.find(f => f.name === e.dataset.foe); if (f) e.innerHTML = pic('foes', f.art, 144); });
+
+// The menu shows which section is on screen.
+const links = [...document.querySelectorAll('nav a')], seen = new IntersectionObserver(list => { for (const e of list) if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id)); }, { rootMargin: '-45% 0px -50%' });
+document.querySelectorAll('section[id]').forEach(s => seen.observe(s));
+}
+</script>
+</body>
+</html>
