@@ -133,7 +133,7 @@ nav a:first-child { font-family: Cinzel, serif; color: var(--gold); padding-left
 .foe { text-align: center; line-height: 1.25; } .foe .px { margin: 0 auto 8px; max-width: 100%; } .foe b { display: block; font-size: 18px; } .foe small { display: block; font-size: 15px; color: var(--soft); }
 .foe.boss b { color: var(--gold); } .foe .from { color: var(--coral); }
 </style>
-<section id="enemies"><div class="in"><h2>Enemies and bosses</h2><p class="lead">They guard, dodge, use heavy attacks and have skills of their own. Bosses are in gold, with their gear drops underneath.</p><div id="foes"></div></div></section>
+<section id="enemies"><div class="in"><h2>Enemies and bosses</h2><p class="lead">They guard, dodge, use heavy attacks and have skills of their own. Bosses are in gold. Under each one is the gear it can drop and the chance per kill.</p><div id="foes"></div></div></section>
 
 <style>
 #adventures { background: linear-gradient(var(--lake), var(--dusk)); }
@@ -162,7 +162,7 @@ footer { background: var(--night); padding: 34px 0 46px; color: var(--soft); }
 </div></section>
 <footer><div class="in"><p>Lanterns of the Vale is still in development, with a level cap of <span id="cap"></span> for now. Stats and drop chances come straight from the current game files and can change.</p></div></footer>
 
-<script src="data.js?v=3"></script>
+<script src="data.js?v=ce74d558"></script>
 <script>
 {
 const CLASSES = [
@@ -257,7 +257,7 @@ for (const place of order) {
 	const list = GAME.foes.filter(f => f.place === place).sort((a, b) => a.boss - b.boss);
 	if (list.length) $('foes').insertAdjacentHTML('beforeend', `<h3 class="zone">${esc(place)}</h3><div class="foes">` + list.map(f => {
 		const lv = f.level ? 'Level ' + (f.level[1] && f.level[1] !== f.level[0] ? f.level.join(' to ') : f.level[0]) : 'World event';
-		return `<div class="foe${f.boss ? ' boss' : ''}">${pic('foes', f.art, 144)}<b>${esc(f.name)}</b><small>${lv}</small>${f.drops.map(([n, c]) => `<small class="from">${esc(n)}, ${c}%</small>`).join('')}</div>`;
+		return `<div class="foe${f.boss ? ' boss' : ''}">${pic('foes', f.art, 144)}<b>${esc(f.name)}</b><small>${lv}</small>${f.drops.map(([n, c]) => `<small class="from">Drops ${esc(n)} (${c}% chance)</small>`).join('')}</div>`;
 	}).join('') + '</div>');
 }
 document.querySelectorAll('[data-foe]').forEach(e => { const f = GAME.foes.find(f => f.name === e.dataset.foe); if (f) e.innerHTML = pic('foes', f.art, 144); });
