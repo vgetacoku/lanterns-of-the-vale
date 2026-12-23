@@ -54,7 +54,7 @@ nav a:first-child { font-family: Cinzel, serif; color: var(--gold); padding-left
 .go a + a { background: rgba(15,26,51,.8); color: var(--ink); box-shadow: inset 0 0 0 1px var(--gold); }
 .go a:hover { background: #ffe2a0; color: #26190a; }
 </style>
-<nav><div class="in"><a href="#top">Lanterns of the Vale</a><a href="#world">World</a><a href="#classes">Classes</a><a href="#items">Items</a><a href="#enemies">Enemies</a><a href="#adventures">Adventures</a></div></nav>
+<nav><div class="in"><a href="#top">Lanterns of the Vale</a><a href="#world">World</a><a href="#classes">Classes</a><a href="#items">Items</a><a href="#enemies">Enemies</a><a href="#professions">Professions</a><a href="#adventures">Adventures</a></div></nav>
 <section id="top"><div class="in">
 	<h1><img src="art/title.webp" width="900" height="450" alt="Lanterns of the Vale"></h1>
 	<div><p>An online fantasy RPG on BYOND. Pick a class, fight your way through the Vale and find out what woke beneath it.</p>
@@ -79,7 +79,7 @@ nav a:first-child { font-family: Cinzel, serif; color: var(--gold); padding-left
 .places b { font: 700 18px/1.2 Cinzel, serif; color: var(--gold); } .places small { font-size: 15px; color: var(--coral); display: block; } .places p { color: var(--soft); }
 @media (max-width: 760px) { .map { overflow-x: auto; } .map > img { width: 900px; max-width: none; } .map .spot { left: calc(var(--x) * 9px); } .map::before, .map::after { display: none; } }
 </style>
-<section id="world"><div class="in"><h2>Ten regions, above and below</h2><p class="lead">Every region has its own map, built by hand, with fast travel crystals to unlock along the way. Three more towns and wilds lie under the Basin, and a new one is on the way.</p></div>
+<section id="world"><div class="in"><h2>Eleven regions, above and below</h2><p class="lead">Every region has its own map, built by hand, with fast travel crystals to unlock along the way. Four more towns and wilds lie under the Basin.</p></div>
 	<div class="map" id="map"><img src="art/map.jpg" width="2600" height="1900" alt="Map of the Vale, from Mirefen in the southwest to Blackglass Basin in the northeast"></div>
 	<div class="under"><div class="in places" id="places"></div></div>
 </section>
@@ -136,6 +136,27 @@ nav a:first-child { font-family: Cinzel, serif; color: var(--gold); padding-left
 <section id="enemies"><div class="in"><h2>Enemies and bosses</h2><p class="lead">They guard, dodge, use heavy attacks and have skills of their own. Bosses are in gold. Under each one is the gear it can drop and the chance per kill.</p><div id="foes"></div></div></section>
 
 <style>
+#professions { background: var(--dusk); }
+#professions .pick { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+#professions .pick svg { display: block; width: min(74px, 70%); height: auto; margin: 0 auto 8px; opacity: .75; transition: opacity .15s, transform .15s; }
+#professions .pick button:hover svg, #professions .pick .on svg { opacity: 1; transform: scale(1.06); }
+.trade { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 28px 56px; margin-top: 26px; padding-top: 28px; border-top: 2px solid var(--c); }
+.trade h3 { font-size: 34px; color: var(--c); } .trade h4, .made h4 { margin: 0 0 8px; font: 700 18px/1.2 Cinzel, serif; color: var(--c); }
+.trade .say { font-size: 20px; margin: 10px 0 18px; } .trade ol { margin: 0; padding-left: 22px; } .trade ol li { padding: 4px 0 4px 4px; color: var(--soft); } .trade ol li::marker { color: var(--c); font-weight: 700; } .trade ol b { color: var(--ink); }
+.perks { display: grid; grid-template-columns: 44px minmax(0, 1fr); margin: 0 0 26px; } .perks dt, .perks dd { margin: 0; padding: 7px 0; border-top: 1px solid var(--line); } .perks dt { font: 700 20px/1.3 Cinzel, serif; color: var(--c); } .perks dd { color: var(--soft); } .perks b { color: var(--ink); }
+.made { margin-top: 40px; } .made > p { color: var(--soft); max-width: 70ch; margin: -2px 0 14px; }
+.goods { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 10px; }
+.good { display: grid; grid-template-columns: 60px minmax(0, 1fr); gap: 14px; align-items: start; padding: 12px; border-radius: 10px; background: var(--night); }
+.good .pic { width: 60px; height: 60px; } .good b { display: block; font-size: 18px; line-height: 1.2; color: var(--r); } .good small { display: block; font-size: 15px; line-height: 1.38; color: var(--soft); } .good .lv { color: var(--ink); font-weight: 700; } .good .from { color: var(--coral); }
+.ranks { display: flex; flex-wrap: wrap; gap: 6px 26px; margin-top: 16px; color: var(--soft); } .ranks b { color: var(--gold); }
+@media (max-width: 860px) { .trade { grid-template-columns: minmax(0, 1fr); } #professions .pick { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 560px) { #professions .pick { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; } #professions .pick button { font-size: 13px; padding: 10px 0; } }
+</style>
+<section id="professions"><div class="in"><h2>Seven professions</h2><p class="lead">Every character can learn all of them. Each one levels on its own, up to 100, with its own tools and a perk at every rank.</p>
+	<div class="ranks" id="ranks"></div>
+	<div class="pick" id="trades" role="tablist"></div><div id="trade"></div></div></section>
+
+<style>
 #adventures { background: linear-gradient(var(--lake), var(--dusk)); }
 .big { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 28px; }
 .big article { padding: 26px; border-radius: 12px; background: rgba(13,22,44,.62); display: grid; grid-template-columns: 144px minmax(0, 1fr); gap: 8px 22px; align-items: center; }
@@ -156,13 +177,12 @@ footer { background: var(--night); padding: 34px 0 46px; color: var(--soft); }
 	</div>
 	<div class="list">
 		<div><h3>More raids and PvP</h3><dl><dt>Siege of the Fallen Watch</dt><dd>Defend the gates through three waves. Keep both intact for bonus rewards.</dd><dt>Emberrock Mine Rescue</dt><dd>Bring four trapped miners out alive. Your payout grows with every one you save.</dd><dt>Outpost Clash</dt><dd>Azure against Crimson. Hold outposts, bring Lumen to your font to summon a Vale Brute, and race to 1,000 points.</dd></dl></div>
-		<div><h3>Seven trades</h3><dl><dt>Gathering</dt><dd>Fishing, Woodcutting and Mining. Copper veins are not on the map, so explore to find them.</dd><dt>Crafting</dt><dd>Blacksmithing, Alchemy and Jewelcrafting make weapons, armor, potions and gems for your gear.</dd><dt>Salvaging</dt><dd>Turn what regional monsters leave behind into useful supplies.</dd></dl></div>
 		<div><h3>Between fights</h3><dl><dt>Wardrobe</dt><dd>Wear any look you have collected over your real gear without losing its bonuses.</dd><dt>Guilds</dt><dd>Start or join a guild, share a bank and build up your own stronghold.</dd><dt>Mounts and companions</dt><dd>Ride across the Vale, sail your own skiff and bring a pet along.</dd></dl></div>
 	</div>
 </div></section>
 <footer><div class="in"><p>Lanterns of the Vale is still in development, with a level cap of <span id="cap"></span> for now. Stats and drop chances come straight from the current game files and can change.</p></div></footer>
 
-<script src="data.js?v=d7894a2e"></script>
+<script src="data.js?v=5d37d0f4"></script>
 <script>
 {
 const CLASSES = [
@@ -184,7 +204,7 @@ const ABOUT = {
 	deepwell: 'A town built underground, with its own shops, forge and vault.',
 	bellwalk: 'Hanging walkways and old machinery, where the Lamplighter still makes his rounds.',
 	silt_orchard: 'A drowned grove of glowing trees and strange music.',
-	lowsky: 'A floor of glass and salt with stars underneath it. The stair down from Silt Orchard is still sealed.'
+	lowsky: 'A floor of glass and salt with stars underneath it. The stair down from Silt Orchard opens once you finish Chapter 18.'
 };
 const RARITY = { common: '#c3cbd9', uncommon: '#6fdc7a', rare: '#6cb4ff', epic: '#c48bff', legendary: '#ffb04d' };
 const $ = id => document.getElementById(id);
@@ -261,6 +281,34 @@ for (const place of order) {
 	}).join('') + '</div>');
 }
 document.querySelectorAll('[data-foe]').forEach(e => { const f = GAME.foes.find(f => f.name === e.dataset.foe); if (f) e.innerHTML = pic('foes', f.art, 144); });
+
+// Professions. The numbers, pictures and recipes come from the game. This is only how each one plays.
+const BENCH = 'Artisans’ Hall in Haven, Deepwell Works or the Glasslanding camp in Lowsky';
+const TRADES = [
+	{ id: 'fishing', name: 'Fishing', kind: 'Gathering', color: '#8eddeb', say: 'Cast into any lake or river and reel in whatever takes the bait.', how: ['Buy a rod from <b>Finn at Mirror Lake</b>, hold it and face the water.', 'Cast with your Heavy Attack key, then press it again when a fish bites.', 'Tap the key while the marker is inside the green zone until the fish is in your hands.'], tip: 'Rare fish bite more often at night and in the rain.' },
+	{ id: 'logging', name: 'Woodcutting', kind: 'Gathering', color: '#a5d899', say: 'Fell trees across the Vale for the wood your gear upgrades need.', how: ['Buy an Iron Hatchet at the <b>Ironbrand Armory</b> and hold it.', 'Face a tree and press your Heavy Attack key to chop until it falls.', 'Take the logs to the Ironbrand Armory to upgrade your gear.'], tip: 'Trees grow back. Mara in Whisperwood sells the better hatchets.' },
+	{ id: 'mining', name: 'Mining', kind: 'Gathering', color: '#e5b897', say: 'Track down hidden copper veins, then crush and smelt what you dig out.', how: ['Buy an Iron Pickaxe at the <b>Ironbrand Armory</b>.', 'Look for copper veins off the roads, beside cliffs, boulders and trees. They are not on the map.', `Crush the rock into ore and smelt it into bars at an ore crusher in ${BENCH}.`], tip: t => 'Veins are hidden in ' + t.places + '.' },
+	{ id: 'blacksmithing', name: 'Blacksmithing', kind: 'Crafting', color: '#ffa867', say: 'Hammer copper bars and regional materials into weapons, armor and artifacts.', how: ['Buy a Smithing Hammer at the <b>Ironbrand Armory</b>.', 'Smelt copper bars at an ore crusher and collect materials from monsters.', `Work at the forge in ${BENCH}.`], tip: 'Your best hammer comes out by itself.' },
+	{ id: 'alchemy', name: 'Alchemy', kind: 'Crafting', color: '#b5e384', say: 'Brew potions, tonics and a lantern that saves your life.', how: ['Buy a Stirring Ladle at the <b>Ironbrand Armory</b>.', 'Collect kelp, sap, reeds and other materials from monsters.', `Brew up to ten at once at the brewing table in ${BENCH}.`], tip: 'Each kind of potion has its own cooldown, so carry more than one.' },
+	{ id: 'salvaging', name: 'Salvaging', kind: 'Crafting', color: '#94dcc3', say: 'Turn what monsters leave behind, and the gear you have outgrown, into supplies.', how: ['Hunt at any regional camp. Monsters there have a 30% chance to drop a material, and regional bosses always drop two.', 'Buy a Pry Bar at the <b>Ironbrand Armory</b>.', `Take 3 matching materials, or 1 with 4 scrap, to a salvage bench in ${BENCH}.`], tip: t => 'Break down old gear for scrap too. ' + t.scrap.map(([r, n]) => cap(r) + ' gives ' + n).join(', ') + '.' },
+	{ id: 'jewelcrafting', name: 'Jewelcrafting', kind: 'Crafting', color: '#dbb4fa', say: 'Cut rough gems and set them into weapons, chest armor and rings.', how: ['Talk to <b>Mira in Haven</b> for 12 free Workshop Stock, and buy a Gem Mallet at the Ironbrand Armory.', 'Make Polished Stones, Copper Settings and Jeweler’s Polish, then fill Mira’s first order for a rough gem.', 'Cut the gem, then have Mira set it into your gear. That part works at any level.'], tip: 'Each cut takes the rough gem and one each of Polished Stone, Copper Setting and Jeweler’s Polish. After that, a gem can be improved to Faceted at level 25, Refined at 50, Pristine at 75 and Signature at 100.' }
+];
+$('ranks').innerHTML = [['Novice', 1], ['Apprentice', 10], ['Journeyman', 25], ['Expert', 50], ['Master', 75], ['Grandmaster', 100]].map(([n, l]) => `<span><b>${n}</b> level ${l}</span>`).join('');
+const emblem = id => `<svg viewBox="0 0 64 64" aria-hidden="true">${GAME.trades[id].emblem}</svg>`;
+document.body.insertAdjacentHTML('afterbegin', `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${GAME.paint}</defs></svg>`);
+const good = g => `<div class="good" style="--r:${RARITY[g.rarity] || RARITY.common}"><div class="pic">${pic('trades', g.art, 56)}</div><div><b>${esc(g.name)}${g.amount > 1 ? ' × ' + g.amount : ''}</b>${g.level ? `<small class="lv">Level ${g.level}${g.xp ? ', ' + g.xp + ' XP' : ''}${g.fits ? ', ' + esc(g.fits.toLowerCase()) : ''}</small>` : ''}${g.note ? `<small>${esc(g.note)}</small>` : ''}${g.bonus ? `<small>${esc(cap(g.bonus))}</small>` : ''}${g.parts ? `<small class="from">${g.parts.map(([n, m]) => n + ' × ' + esc(m)).join(', ')}</small>` : ''}${g.makes ? `<small class="from">Makes ${esc(g.makes)}</small>` : ''}${g.where ? `<small class="from">${esc(g.where)}</small>` : ''}</div></div>`;
+function showTrade(id) {
+	const t = TRADES.find(t => t.id === id), g = GAME.trades[id];
+	document.querySelectorAll('#trades button').forEach(b => { b.classList.toggle('on', b.dataset.id === id); b.setAttribute('aria-selected', b.dataset.id === id); });
+	$('trade').style.setProperty('--c', t.color);
+	$('trade').innerHTML = `<div class="trade"><div><h3>${t.name}</h3><p class="say">${t.say}</p><ol>${t.how.map(h => `<li>${h}</li>`).join('')}</ol></div>
+		<div><h4>Perks</h4><dl class="perks">${g.perks.map(([l, n, x]) => `<dt>${l}</dt><dd>${n ? `<b>${esc(n)}.</b> ` : ''}${esc(x)}</dd>`).join('')}</dl></div></div>` +
+		g.lists.map(([n, list], i) => `<div class="made"><h4>${esc(n)}</h4>${i ? '' : `<p>${typeof t.tip === 'function' ? esc(t.tip(g)) : t.tip}</p>`}<div class="goods">${list.map(good).join('')}</div></div>`).join('') +
+		`<div class="made"><h4>Tools</h4><div class="goods">${g.tools.map(good).join('')}</div></div>`;
+}
+for (const t of TRADES) $('trades').insertAdjacentHTML('beforeend', `<button role="tab" data-id="${t.id}" style="--c:${t.color}">${emblem(t.id)}${t.name}</button>`);
+$('trades').onclick = e => { const b = e.target.closest('button'); if (b) showTrade(b.dataset.id); };
+showTrade('fishing');
 
 // The menu shows which section is on screen.
 const links = [...document.querySelectorAll('nav a')], seen = new IntersectionObserver(list => { for (const e of list) if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id)); }, { rootMargin: '-45% 0px -50%' });
