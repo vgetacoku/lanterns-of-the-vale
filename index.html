@@ -11,7 +11,7 @@
 <meta property="og:title" content="Lanterns of the Vale">
 <meta property="og:description" content="An online fantasy RPG with six classes, a searchable item codex, a world map and every boss.">
 <meta property="og:url" content="https://vgetacoku.github.io/lanterns-of-the-vale/">
-<meta property="og:image" content="https://vgetacoku.github.io/lanterns-of-the-vale/art/dusk.jpg">
+<meta property="og:image" content="https://vgetacoku.github.io/lanterns-of-the-vale/art/dusk.jpg?v=21b437c4">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0f1a33">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Alegreya+Sans:wght@400;500;700&display=swap">
@@ -44,7 +44,7 @@ nav a { flex: none; padding: 0 14px; line-height: 54px; text-decoration: none; f
 nav a:hover, nav a.on { color: var(--gold); }
 nav a:first-child { font-family: Cinzel, serif; color: var(--gold); padding-left: 0; }
 @media (max-width: 640px) { nav a:first-child { display: none; } nav .in { padding: 0 4px; } }
-#top { position: relative; padding: 0; min-height: min(820px, 92vh); display: flex; flex-direction: column; background: #0d1730 url(art/dusk.jpg) center 62% / cover; }
+#top { position: relative; padding: 0; min-height: min(820px, 92vh); display: flex; flex-direction: column; background: #0d1730 url(art/dusk.jpg?v=21b437c4) center 62% / cover; }
 #top::after { content: ""; position: absolute; inset: auto 0 0; height: 42%; background: linear-gradient(transparent, var(--night)); }
 #top .in { position: relative; z-index: 1; width: 100%; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 24px; padding-top: 3vh; padding-bottom: 36px; text-align: center; }
 #top h1 img { display: block; width: min(660px, 90vw); height: auto; }
@@ -83,9 +83,9 @@ nav a:first-child { font-family: Cinzel, serif; color: var(--gold); padding-left
 	.spot { padding: 4px 6px 3px; border-radius: 6px; font-size: 10.5px; white-space: normal; text-align: center; width: max-content; max-width: 92px; } .spot small { font-size: 10.5px; white-space: nowrap; } .deep .spot { max-width: none; font-size: 13px; padding: 5px 9px 4px; } .deep .spot small { font-size: 13px; } }
 </style>
 <section id="world"><div class="in"><h2>Eleven regions, above and below</h2><p class="lead">Every region has its own map, built by hand, with fast travel crystals to unlock along the way. Tap a name to read about it.</p></div>
-	<div class="map" id="map"><img src="art/map.jpg" width="2600" height="1900" alt="Map of the Vale, from Mirefen in the southwest to Blackglass Basin in the northeast"></div>
+	<div class="map" id="map"><img src="art/map.jpg?v=21b437c4" width="2600" height="1900" alt="Map of the Vale, from Mirefen in the southwest to Blackglass Basin in the northeast"></div>
 	<div class="under"><div class="floor"><h3>The Deep</h3><p>Under Blackglass Basin there is another country. The town of Deepwell is the way in, and Lowsky is as far down as anyone has gone.</p></div>
-	<div class="map deep" id="map-deep"><img src="art/deep.jpg" width="2000" height="1556" loading="lazy" alt="Map of the Deep, with Deepwell, Bellwalk, Silt Orchard and Lowsky"></div>
+	<div class="map deep" id="map-deep"><img src="art/deep.jpg?v=21b437c4" width="2000" height="1556" loading="lazy" alt="Map of the Deep, with Deepwell, Bellwalk, Silt Orchard and Lowsky"></div>
 	<div class="in places" id="places"></div></div>
 </section>
 
@@ -228,7 +228,7 @@ $('cap').textContent = GAME.cap;
 
 // World
 for (const [id, z] of Object.entries(GAME.zones)) {
-	$('places').insertAdjacentHTML('beforeend', `<div id="place-${id}"><img src="art/place-${id}.jpg" width="900" height="450" loading="lazy" alt="${esc(z.name)} in the game"><b>${esc(z.name)}</b><small>${esc(z.levels)}</small><p>${ABOUT[id] || ''}</p></div>`);
+	$('places').insertAdjacentHTML('beforeend', `<div id="place-${id}"><img src="art/place-${id}.jpg?v=21b437c4" width="900" height="450" loading="lazy" alt="${esc(z.name)} in the game"><b>${esc(z.name)}</b><small>${esc(z.levels)}</small><p>${ABOUT[id] || ''}</p></div>`);
 	if (z.x == null) continue;
 	const b = document.createElement('button');
 	b.className = 'spot'; b.style.cssText = `top:${z.y}%;--x:${z.x}`; b.innerHTML = `${esc(z.name)}<small>${esc(z.levels)}</small>`;
