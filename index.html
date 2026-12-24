@@ -11,7 +11,7 @@
 <meta property="og:title" content="Lanterns of the Vale">
 <meta property="og:description" content="An online fantasy RPG with six classes, a searchable item codex, a world map and every boss.">
 <meta property="og:url" content="https://vgetacoku.github.io/lanterns-of-the-vale/">
-<meta property="og:image" content="https://vgetacoku.github.io/lanterns-of-the-vale/art/dusk.jpg?v=21b437c4">
+<meta property="og:image" content="https://vgetacoku.github.io/lanterns-of-the-vale/art/dusk.jpg?v=da1fbaf3">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0f1a33">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Alegreya+Sans:wght@400;500;700&display=swap">
@@ -44,10 +44,28 @@ nav a { flex: none; padding: 0 14px; line-height: 54px; text-decoration: none; f
 nav a:hover, nav a.on { color: var(--gold); }
 nav a:first-child { font-family: Cinzel, serif; color: var(--gold); padding-left: 0; }
 @media (max-width: 640px) { nav a:first-child { display: none; } nav .in { padding: 0 4px; } }
-#top { position: relative; padding: 0; min-height: min(820px, 92vh); display: flex; flex-direction: column; background: #0d1730 url(art/dusk.jpg?v=21b437c4) center 62% / cover; }
+#top { position: relative; padding: 0; min-height: min(820px, 92vh); display: flex; flex-direction: column; background: #0d1730 url(art/dusk.jpg?v=da1fbaf3) center 62% / cover; }
 #top::after { content: ""; position: absolute; inset: auto 0 0; height: 42%; background: linear-gradient(transparent, var(--night)); }
 #top .in { position: relative; z-index: 1; width: 100%; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 24px; padding-top: 3vh; padding-bottom: 36px; text-align: center; }
+#top h1 { position: relative; }
 #top h1 img { display: block; width: min(660px, 90vw); height: auto; }
+/* The same fire as the game's title screen: two braziers, drifting sparks and the lantern in the logo. */
+#fire { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+#fire > div { position: absolute; width: 1280px; height: 800px; transform-origin: 0 0; }
+#fire b { position: absolute; top: 383px; width: 37px; height: 59px; margin-left: -18px; background: radial-gradient(ellipse at 50% 75%, #fffccc, #ffbe2799 43%, transparent 72%); mix-blend-mode: screen; transform-origin: 50% 90%; animation: flare .67s infinite alternate ease-in-out; }
+#fire b + b { animation-duration: .49s; }
+#fire b::before, #fire b::after { content: ""; position: absolute; left: 11px; bottom: 5px; width: 14px; height: 29px; border-radius: 85% 15% 55% 45%; background: linear-gradient(20deg, #fffbd0, #ffae31 65%, transparent); transform-origin: bottom; animation: flare .32s infinite alternate; }
+#fire b::after { left: 18px; height: 21px; animation-duration: .23s; }
+#fire em { position: absolute; top: 325px; width: 260px; height: 190px; margin-left: -130px; background: radial-gradient(closest-side, #ffab4a4d, transparent); mix-blend-mode: screen; animation: glow 1.9s infinite alternate ease-in-out; }
+#fire i { position: absolute; bottom: 124px; width: 4px; height: 4px; border-radius: 50%; background: #ffe484; box-shadow: 0 0 9px 2px #fead2f; animation: drift 6s infinite linear; }
+.lamp { position: absolute; left: 50.9%; top: 27%; width: 24%; aspect-ratio: 1; margin: -12% 0 0 -12%; pointer-events: none; mix-blend-mode: screen; background: radial-gradient(closest-side, #ffd98a8c, #ff9c2e38 45%, transparent); animation: glow 1.4s infinite alternate ease-in-out; }
+.lamp::before, .lamp::after { content: ""; position: absolute; left: 45%; bottom: 40%; width: 10%; height: 25%; border-radius: 85% 15% 55% 45%; background: linear-gradient(20deg, #fffbd0, #ffb53d 65%, transparent); transform-origin: bottom; animation: flare .36s infinite alternate; }
+.lamp::after { left: 48%; height: 17%; animation-duration: .27s; }
+@keyframes flare { 0% { transform: scale(.8, .58) rotate(8deg); } 43% { transform: scale(1, 1.2) rotate(-10deg); } 100% { transform: scale(.9, .85) rotate(4deg); } }
+@keyframes glow { 0% { opacity: .55; } 30% { opacity: .9; } 55% { opacity: .7; } 100% { opacity: 1; } }
+@keyframes drift { 0% { opacity: 0; } 20% { opacity: .9; } 100% { opacity: 0; transform: translate(65px, -470px); } }
+#fire.rest *, #fire.rest *::before, #fire.rest *::after { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { #fire, .lamp { display: none; } }
 #top p { font-size: clamp(19px, 2.4vw, 24px); max-width: 34ch; margin: 0 auto 18px; text-shadow: 0 2px 10px #0a1226, 0 0 30px #0a1226; text-wrap: balance; }
 .go { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
 .go a { padding: 12px 26px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 19px; background: var(--gold); color: #26190a; }
@@ -55,8 +73,8 @@ nav a:first-child { font-family: Cinzel, serif; color: var(--gold); padding-left
 .go a:hover { background: #ffe2a0; color: #26190a; }
 </style>
 <nav><div class="in"><a href="#top">Lanterns of the Vale</a><a href="#world">World</a><a href="#classes">Classes</a><a href="#items">Items</a><a href="#enemies">Enemies</a><a href="#professions">Professions</a><a href="#adventures">Adventures</a></div></nav>
-<section id="top"><div class="in">
-	<h1><img src="art/title.webp" width="900" height="450" alt="Lanterns of the Vale"></h1>
+<section id="top"><div id="fire" aria-hidden="true"><div></div></div><div class="in">
+	<h1><img src="art/title.webp" width="900" height="450" alt="Lanterns of the Vale"><span class="lamp" aria-hidden="true"></span></h1>
 	<div><p>An online fantasy RPG on BYOND. Pick a class, fight your way through the Vale and find out what woke beneath it.</p>
 	<div class="go"><a href="#classes">Choose a class</a><a href="#items">Browse the items</a></div></div>
 </div></section>
@@ -73,7 +91,7 @@ nav a:first-child { font-family: Cinzel, serif; color: var(--gold); padding-left
 .spot:hover, .spot.on { background: var(--gold); color: #26190a; } .spot:hover small, .spot.on small { color: #26190a; }
 .under { background: var(--dusk); padding: 26px 0 clamp(56px, 8vw, 96px); }
 .places { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 14px 36px; }
-.places img { display: block; width: 100%; height: auto; aspect-ratio: 2; object-fit: cover; border-radius: 8px; margin-bottom: 12px; }
+.places video { display: block; width: 100%; height: auto; aspect-ratio: 2; object-fit: cover; border-radius: 8px; margin-bottom: 12px; }
 .places div { padding: 16px 0; border-top: 1px solid var(--line); scroll-margin-top: 80px; }
 .places div.on { border-top-color: var(--gold); }
 .places b { font: 700 18px/1.2 Cinzel, serif; color: var(--gold); } .places small { font-size: 15px; color: var(--coral); display: block; } .places p { color: var(--soft); }
@@ -83,9 +101,9 @@ nav a:first-child { font-family: Cinzel, serif; color: var(--gold); padding-left
 	.spot { padding: 4px 6px 3px; border-radius: 6px; font-size: 10.5px; white-space: normal; text-align: center; width: max-content; max-width: 92px; } .spot small { font-size: 10.5px; white-space: nowrap; } .deep .spot { max-width: none; font-size: 13px; padding: 5px 9px 4px; } .deep .spot small { font-size: 13px; } }
 </style>
 <section id="world"><div class="in"><h2>Eleven regions, above and below</h2><p class="lead">Every region has its own map, built by hand, with fast travel crystals to unlock along the way. Tap a name to read about it.</p></div>
-	<div class="map" id="map"><img src="art/map.jpg?v=21b437c4" width="2600" height="1900" alt="Map of the Vale, from Mirefen in the southwest to Blackglass Basin in the northeast"></div>
+	<div class="map" id="map"><img src="art/map.jpg?v=da1fbaf3" width="2600" height="1900" alt="Map of the Vale, from Mirefen in the southwest to Blackglass Basin in the northeast"></div>
 	<div class="under"><div class="floor"><h3>The Deep</h3><p>Under Blackglass Basin there is another country. The town of Deepwell is the way in, and Lowsky is as far down as anyone has gone.</p></div>
-	<div class="map deep" id="map-deep"><img src="art/deep.jpg?v=21b437c4" width="2000" height="1556" loading="lazy" alt="Map of the Deep, with Deepwell, Bellwalk, Silt Orchard and Lowsky"></div>
+	<div class="map deep" id="map-deep"><img src="art/deep.jpg?v=da1fbaf3" width="2000" height="1556" loading="lazy" alt="Map of the Deep, with Deepwell, Bellwalk, Silt Orchard and Lowsky"></div>
 	<div class="in places" id="places"></div></div>
 </section>
 
@@ -228,7 +246,7 @@ $('cap').textContent = GAME.cap;
 
 // World
 for (const [id, z] of Object.entries(GAME.zones)) {
-	$('places').insertAdjacentHTML('beforeend', `<div id="place-${id}"><img src="art/place-${id}.jpg?v=21b437c4" width="900" height="450" loading="lazy" alt="${esc(z.name)} in the game"><b>${esc(z.name)}</b><small>${esc(z.levels)}</small><p>${ABOUT[id] || ''}</p></div>`);
+	$('places').insertAdjacentHTML('beforeend', `<div id="place-${id}"><video poster="art/place-${id}.jpg?v=da1fbaf3" src="art/place-${id}.mp4?v=da1fbaf3" width="900" height="450" muted loop playsinline preload="none" aria-label="${esc(z.name)} in the game"></video><b>${esc(z.name)}</b><small>${esc(z.levels)}</small><p>${ABOUT[id] || ''}</p></div>`);
 	if (z.x == null) continue;
 	const b = document.createElement('button');
 	b.className = 'spot'; b.style.cssText = `top:${z.y}%;--x:${z.x}`; b.innerHTML = `${esc(z.name)}<small>${esc(z.levels)}</small>`;
@@ -238,6 +256,19 @@ for (const [id, z] of Object.entries(GAME.zones)) {
 	};
 	$(z.map === 'deep' ? 'map-deep' : 'map').append(b);
 }
+
+// The pictures move only while they are on screen. Without this they stay still pictures.
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const watch = (what, on) => new IntersectionObserver(list => list.forEach(e => on(e.target, e.isIntersecting)), { rootMargin: '80px' }).observe(what);
+if (!still) document.querySelectorAll('.places video').forEach(v => { v.muted = true; watch(v, (el, seen) => { if (seen) el.play().catch(() => {}); else el.pause(); }); });
+
+// The braziers sit on the painted ones behind the logo, whatever the window size.
+const fire = $('fire'), scene = fire.firstElementChild;
+scene.innerHTML = '<em style="left:340px"></em><em style="left:941px"></em><b style="left:340px"></b><b style="left:941px"></b>' + Array.from({ length: 22 }, () =>
+	`<i style="left:${15 + Math.random() * 70}%;animation-duration:${4 + Math.random() * 6}s;animation-delay:${-10 * Math.random()}s"></i>`).join('');
+const fit = () => { const w = fire.clientWidth, h = fire.clientHeight, s = Math.max(w / 1280, h / 800); scene.style.transform = `translate(${(w - 1280 * s) / 2}px, ${(h - 800 * s) * .62}px) scale(${s})`; };
+addEventListener('resize', fit); fit();
+watch(fire, (el, seen) => el.classList.toggle('rest', !seen));
 
 // Classes
 const cost = s => [s.passive ? 'Passive' : '', s.cooldown ? s.cooldown + 's cooldown' : '', s.mana ? s.mana + ' mana' : '', s.stamina ? s.stamina + ' stamina' : ''].filter(Boolean).join(', ');
