@@ -207,7 +207,7 @@ footer { background: var(--night); padding: 34px 0 46px; color: var(--soft); }
 </div></section>
 <footer><div class="in"><p>Lanterns of the Vale is still in development, with a level cap of <span id="cap"></span> for now. Stats and drop chances come straight from the current game files and can change.</p></div></footer>
 
-<script src="data.js?v=d35cdb45"></script>
+<script src="data.js?v=fb72bf25"></script>
 <script>
 {
 const CLASSES = [
@@ -231,7 +231,7 @@ const ABOUT = {
 	silt_orchard: 'A drowned grove of glowing trees and strange music.',
 	lowsky: 'A floor of glass and salt with stars underneath it. The stair down from Silt Orchard opens once you finish Chapter 18.'
 };
-const RARITY = { common: '#c3cbd9', uncommon: '#6fdc7a', rare: '#6cb4ff', epic: '#c48bff', legendary: '#ffb04d' };
+const RARITY = { common: '#c3cbd9', uncommon: '#6fdc7a', rare: '#6cb4ff', epic: '#c48bff', legendary: '#ff8c1a' };
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const cap = s => s[0].toUpperCase() + s.slice(1);
@@ -291,15 +291,15 @@ fill('slot', 'All slots', ['Main hand', 'Off hand', 'Head', 'Chest', 'Legs', 'Fe
 fill('rarity', 'All rarities', Object.keys(RARITY).filter(r => GAME.items.some(i => i.rarity === r)).map(cap));
 fill('who', 'All classes', CLASSES.map(c => c.name));
 const card = i => {
-	const sub = [i.look ? 'Appearance' : cap(i.rarity), i.type || i.slot, i.level ? 'Level ' + i.level : ''].filter(Boolean).join(', ');
-	return `<article class="card" style="--r:${i.look ? '#f59a86' : RARITY[i.rarity]}"><div class="pic">${pic('items', i.art, 72)}</div><div><h3>${esc(i.name)}</h3><small>${sub}</small>${i.classes ? `<small>${i.classes.map(cap).join(', ')} only</small>` : ''}${i.stats && i.stats.length ? `<small class="stats">${i.stats.map(([n, v]) => '+' + v + ' ' + n).join(', ')}</small>` : ''}</div>
+	const sub = [cap(i.rarity), i.look && 'Appearance', i.type || i.slot, i.level ? 'Level ' + i.level : ''].filter(Boolean).join(', ');
+	return `<article class="card" style="--r:${RARITY[i.rarity]}"><div class="pic">${pic('items', i.art, 72)}</div><div><h3>${esc(i.name)}</h3><small>${sub}</small>${i.classes ? `<small>${i.classes.map(cap).join(', ')} only</small>` : ''}${i.stats && i.stats.length ? `<small class="stats">${i.stats.map(([n, v]) => '+' + v + ' ' + n).join(', ')}</small>` : ''}</div>
 	<div class="more">${i.effect ? `<div class="fx">${esc(i.effect)}</div>` : ''}<div class="from">${i.source.map(esc).join('<br>')}</div></div></article>`;
 };
 for (const i of GAME.items) i.find = [i.name, i.type, i.slot, i.rarity, i.desc, i.effect, ...(i.source), ...(i.stats || []).map(s => s[0]), ...(i.classes || [])].join(' ').toLowerCase();
 let shown = 24;
 function showItems() {
 	const words = $('q').value.toLowerCase().split(/[\s-]+/).filter(Boolean), slot = $('slot').value, rarity = $('rarity').value.toLowerCase(), who = $('who').value.toLowerCase(), kind = $('kind').value;
-	const list = GAME.items.filter(i => words.every(w => i.find.includes(w)) && (!slot || i.slot === slot) && (!rarity || (!i.look && i.rarity === rarity)) && (!who || !i.classes || i.classes.includes(who)) && (!kind || (kind === 'look') === !!i.look));
+	const list = GAME.items.filter(i => words.every(w => i.find.includes(w)) && (!slot || i.slot === slot) && (!rarity || i.rarity === rarity) && (!who || !i.classes || i.classes.includes(who)) && (!kind || (kind === 'look') === !!i.look));
 	$('count').textContent = list.length + (list.length === 1 ? ' item' : ' items');
 	$('cards').innerHTML = list.slice(0, shown).map(card).join('') || '<p class="none">Nothing matches. Try fewer filters.</p>';
 	$('more').hidden = list.length <= shown; $('more').textContent = 'Show all ' + list.length;
