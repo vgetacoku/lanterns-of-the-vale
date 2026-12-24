@@ -72,7 +72,7 @@ nav a:first-child { font-family: Cinzel, serif; color: var(--gold); padding-left
 .go a + a { background: rgba(15,26,51,.8); color: var(--ink); box-shadow: inset 0 0 0 1px var(--gold); }
 .go a:hover { background: #ffe2a0; color: #26190a; }
 </style>
-<nav><div class="in"><a href="#top">Lanterns of the Vale</a><a href="#world">World</a><a href="#classes">Classes</a><a href="#items">Items</a><a href="#enemies">Enemies</a><a href="#professions">Professions</a><a href="#adventures">Adventures</a></div></nav>
+<nav><div class="in"><a href="#top">Lanterns of the Vale</a><a href="#world">World</a><a href="#classes">Classes</a><a href="#items">Items</a><a href="#enemies">Enemies</a><a href="#professions">Professions</a><a href="#dungeons">Dungeons</a><a href="#adventures">Adventures</a></div></nav>
 <section id="top"><div id="fire" aria-hidden="true"><div></div></div><div class="in">
 	<h1><img src="art/title.webp" width="900" height="450" alt="Lanterns of the Vale"><span class="lamp" aria-hidden="true"></span></h1>
 	<div><p>An online fantasy RPG on BYOND. Pick a class, fight your way through the Vale and find out what woke beneath it.</p>
@@ -181,6 +181,28 @@ nav a:first-child { font-family: Cinzel, serif; color: var(--gold); padding-left
 	<div class="pick" id="trades" role="tablist"></div><div id="trade"></div></div></section>
 
 <style>
+#dungeons { background: var(--night); }
+.delves { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 56px; margin-top: 22px; }
+.delve { border-top: 2px solid var(--line); padding-top: 18px; }
+.delve .who { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; padding: 14px 8px 12px; border-radius: 10px; background: radial-gradient(ellipse at 50% 85%, #23365f, transparent 72%); }
+.delve .who figure { margin: 0; text-align: center; width: 144px; } .delve .who .px { margin: 0 auto; } .delve figcaption { font-size: 15px; line-height: 1.2; color: var(--gold); }
+.delve h4 { font: 700 23px/1.2 Cinzel, serif; margin: 16px 0 2px; } .delve small { display: block; font-size: 16px; font-weight: 700; color: var(--coral); margin-bottom: 8px; } .delve p { color: var(--soft); margin: 0 0 8px; } .delve p b { color: var(--ink); }
+.rules { counter-reset: r; list-style: none; margin: 26px 0 8px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 32px; }
+.rules li { color: var(--soft); border-left: 2px solid var(--gold); padding-left: 16px; } .rules b { display: block; font-size: 19px; color: var(--ink); }
+@media (max-width: 960px) { .rules { grid-template-columns: repeat(2, minmax(0, 1fr)); } } @media (max-width: 760px) { .delves { grid-template-columns: minmax(0, 1fr); } .delve .who figure { width: 100px; } .delve .who .px { zoom: .69; } } @media (max-width: 480px) { .rules { grid-template-columns: minmax(0, 1fr); } }
+</style>
+<section id="dungeons"><div class="in"><h2>Dungeons and raids</h2><p class="lead">Dungeons take one to five players. Raids are bigger and have their own rules. In both, the bosses fight behind closed doors.</p>
+	<ol class="rules">
+		<li><b>You start the fight</b>A boss waits for your first hit, however close you stand. Gather your party inside first.</li>
+		<li><b>The doors seal</b>That first hit shuts them both ways. Anyone still outside is locked out until the party wins or wipes.</li>
+		<li><b>Defeated means outside</b>If you are fully defeated, you wait at the doors. If everyone falls, they open and the boss heals.</li>
+		<li><b>Rewards are earned</b>Deal damage or heal others during the run to share in the clear. Standing around pays nothing.</li>
+	</ol>
+	<h3 class="zone">Dungeons</h3><div class="delves" id="delves"></div>
+	<h3 class="zone">Raids</h3><div class="delves" id="raids"></div>
+</div></section>
+
+<style>
 #adventures { background: linear-gradient(var(--lake), var(--dusk)); }
 .big { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 28px; }
 .big article { padding: 26px; border-radius: 12px; background: rgba(13,22,44,.62); display: grid; grid-template-columns: 144px minmax(0, 1fr); gap: 8px 22px; align-items: center; }
@@ -195,19 +217,15 @@ footer { background: var(--night); padding: 34px 0 46px; color: var(--soft); }
 		<article><div data-foe="The Hollow Commander"></div><div><h3>The Hollow March</h3><small>World event in Haven Vale, any level</small><p>Every 90 minutes the dead march on Haven. Hold the gates, repair the barricades and bring down the Hollow Commander. Healing and repairs count toward your rank too.</p></div></article>
 		<article><div data-foe="Line Angler"></div><div><h3>Skyfall</h3><small>Regional event in Lowsky, level 28</small><p>Every 90 minutes a pane breaks over the Long Shallows. Dodge the falling glass and pick up the pieces, then fish the dark ripples while the lake floods in. A second Heron comes with the water.</p></div></article>
 		<article><div data-foe="Varkhul, the Cinderhorn"></div><div><h3>Varkhul, the Cinderhorn</h3><small>World boss in the Slag Basin, level 22</small><p>Everyone who fights rolls for their own loot, including the Cinderhorn Warplate and a 1% chance at the Slag Ram mount.</p></div></article>
-		<article><div data-foe="Mother Rotbloom"></div><div><h3>Hollow Roots</h3><small>Dungeon, levels 9 to 13</small><p>A cave west of Whisperwood Post. Mother Rotbloom can drop your class weapon, and it is guaranteed by your fifth clear.</p></div></article>
-		<article><div data-foe="The Glass Widow"></div><div><h3>Blackglass Cistern</h3><small>Dungeon, levels 23 to 26</small><p>Open the pressure valves and face the Dredgemaster, the Glass Widow and the First Vessel. Every clear gives the next piece of the Tidebound set.</p></div></article>
-		<article><div data-foe="The Ashen King"></div><div><h3>Assault on the Ashen Fortress</h3><small>Raid, 6 to 12 players</small><p>Defeat the Ashen King for a chance at all four pieces of his look. Pyrewing, a flying mount, has its own 5% roll.</p></div></article>
-		<article><div data-foe="The Drowned Sovereign"></div><div><h3>Sunken Vault</h3><small>Raid, at least 3 players</small><p>Unlock the wheels, recover the chest and escort it to the east boat. Whoever carries it cannot fight.</p></div></article>
 	</div>
 	<div class="list">
-		<div><h3>More raids and PvP</h3><dl><dt>Siege of the Fallen Watch</dt><dd>Defend the gates through three waves. Keep both intact for bonus rewards.</dd><dt>Emberrock Mine Rescue</dt><dd>Bring four trapped miners out alive. Your payout grows with every one you save.</dd><dt>Outpost Clash</dt><dd>Azure against Crimson. Hold outposts, bring Lumen to your font to summon a Vale Brute, and race to 1,000 points.</dd></dl></div>
+		<div><h3>Player against player</h3><dl><dt>Outpost Clash</dt><dd>Azure against Crimson. Hold outposts, bring Lumen to your font to summon a Vale Brute, and race to 1,000 points.</dd></dl></div>
 		<div><h3>Between fights</h3><dl><dt>Wardrobe</dt><dd>Wear any look you have collected over your real gear without losing its bonuses.</dd><dt>Guilds</dt><dd>Start or join a guild, share a bank and build up your own stronghold.</dd><dt>Mounts and companions</dt><dd>Ride across the Vale, sail your own skiff and bring a pet along.</dd></dl></div>
 	</div>
 </div></section>
 <footer><div class="in"><p>Lanterns of the Vale is still in development, with a level cap of <span id="cap"></span> for now. Stats and drop chances come straight from the current game files and can change.</p></div></footer>
 
-<script src="data.js?v=33f788f7"></script>
+<script src="data.js?v=0ca5358f"></script>
 <script>
 {
 const CLASSES = [
@@ -310,7 +328,7 @@ $('more').onclick = () => { shown = Infinity; showItems(); };
 showItems();
 
 // Enemies
-const order = [...Object.values(GAME.zones).map(z => z.name), 'World boss', 'Hollow March', 'Hollow Roots', 'Blackglass Cistern', 'Ashen Fortress', 'Sunken Vault'];
+const order = [...Object.values(GAME.zones).map(z => z.name), 'World boss', 'Hollow March', 'Hollow Roots', 'Blackglass Cistern', 'The First Pump', 'Ashen Fortress', 'Sunken Vault'];
 for (const place of order) {
 	const list = GAME.foes.filter(f => f.place === place).sort((a, b) => a.boss - b.boss);
 	if (list.length) $('foes').insertAdjacentHTML('beforeend', `<h3 class="zone">${esc(place)}</h3><div class="foes">` + list.map(f => {
@@ -319,6 +337,25 @@ for (const place of order) {
 	}).join('') + '</div>');
 }
 document.querySelectorAll('[data-foe]').forEach(e => { const f = GAME.foes.find(f => f.name === e.dataset.foe); if (f) e.innerHTML = pic('foes', f.art, 144); });
+
+// Dungeons and raids. The bosses' pictures and levels come from the game.
+const DELVES = {
+	delves: [
+		{ name: 'Hollow Roots', kind: 'Levels 9 to 13', who: ['Amberback Matriarch', 'Vesper, the Lanternwing', 'Mother Rotbloom'], text: 'A cave of roots and sap west of Whisperwood Post. Destroy three Rot Hearts and beat two guardians to open the way to Mother Rotbloom.', loot: 'Your class weapon, guaranteed by the fifth clear, and a Rotbloom Core every time.' },
+		{ name: 'Blackglass Cistern', kind: 'Levels 23 to 26', who: ['The Dredgemaster', 'The Glass Widow', 'The First Vessel'], text: 'The flooded pumps under Blackglass Basin. Drain the settling tanks, break through the filter beds and get up the Dry Pipe before the water comes back down. Three bleed valves lead to one more fight.', loot: 'The next piece of the Tidebound set with each clear, and a look for each of your first three.' },
+		{ name: 'The First Pump', kind: 'Levels 34 to 35', who: ['The First Shift', 'The Gauge', 'The First Pump'], text: 'Three floors under Saltwell in Lowsky, open after Two Keys in Chapter 20. Everything down there keeps the same count: tap, tap, wait.', loot: 'XP, gold and the end of Chapter 20.' }
+	],
+	raids: [
+		{ name: 'Assault on the Ashen Fortress', kind: '6 to 12 players', who: ['The Ashen King'], text: 'Hold both outposts, break three cores within 30 seconds and take the throne room. Stand on the seals together to break his ward.', loot: 'A chance at all four pieces of his look, and a separate 5% chance at Pyrewing, a flying mount.' },
+		{ name: 'Sunken Vault', kind: '3 to 5 players', who: ['The Drowned Sovereign'], text: 'Defeat the Drowned Sovereign as the tide rises. Then hold the wheels, lift the chest and get everyone to the east boat. Whoever carries it cannot fight.', loot: 'Bonus XP and gold if you never lose the chest.' },
+		{ name: 'Siege of the Fallen Watch', kind: 'Any number of players', who: [], text: 'Defend the west and east gates through three waves. If one breaks, fall back and hold the courtyard.', loot: 'Watchkeeper’s Greaves and a Watchfire Shard for keeping both gates standing.' },
+		{ name: 'Emberrock Mine Rescue', kind: 'Alone or with a party', who: [], text: 'Clear the mine passages and lead four trapped miners out alive.', loot: 'Your payout grows with every miner you save. All four earn the Ashfang Daggers.' }
+	]
+};
+for (const [id, list] of Object.entries(DELVES)) $(id).innerHTML = list.map(d => {
+	const who = d.who.map(n => GAME.foes.find(f => f.name === n)).filter(f => f && f.art != null);
+	return `<article class="delve">${who.length ? `<div class="who">${who.map(f => `<figure>${pic('foes', f.art, 144)}<figcaption>${esc(f.name)}</figcaption></figure>`).join('')}</div>` : ''}<h4>${esc(d.name)}</h4><small>${esc(d.kind)}</small><p>${esc(d.text)}</p><p><b>Rewards</b> ${esc(d.loot)}</p></article>`;
+}).join('');
 
 // Professions. The numbers, pictures and recipes come from the game. This is only how each one plays.
 const BENCH = 'Artisans’ Hall in Haven, Deepwell Works or the Glasslanding camp in Lowsky';
