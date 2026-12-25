@@ -11,7 +11,7 @@
 <meta property="og:title" content="Lanterns of the Vale">
 <meta property="og:description" content="An online fantasy RPG with six classes, a searchable item codex, a world map and every boss.">
 <meta property="og:url" content="https://vgetacoku.github.io/lanterns-of-the-vale/">
-<meta property="og:image" content="https://vgetacoku.github.io/lanterns-of-the-vale/art/dusk.jpg?v=53807427">
+<meta property="og:image" content="https://vgetacoku.github.io/lanterns-of-the-vale/art/dusk.jpg?v=c3148a51">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0f1a33">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Alegreya+Sans:wght@400;500;700&display=swap">
@@ -44,7 +44,7 @@ nav a { flex: none; padding: 0 14px; line-height: 54px; text-decoration: none; f
 nav a:hover, nav a.on { color: var(--gold); }
 nav a:first-child { font-family: Cinzel, serif; color: var(--gold); padding-left: 0; }
 @media (max-width: 640px) { nav a:first-child { display: none; } nav .in { padding: 0 4px; } }
-#top { position: relative; padding: 0; min-height: min(820px, 92vh); display: flex; flex-direction: column; background: #0d1730 url(art/dusk.jpg?v=53807427) center 62% / cover; }
+#top { position: relative; padding: 0; min-height: min(820px, 92vh); display: flex; flex-direction: column; background: #0d1730 url(art/dusk.jpg?v=c3148a51) center 62% / cover; }
 #top::after { content: ""; position: absolute; inset: auto 0 0; height: 42%; background: linear-gradient(transparent, var(--night)); }
 #top .in { position: relative; z-index: 1; width: 100%; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 24px; padding-top: 3vh; padding-bottom: 36px; text-align: center; }
 #top h1 { position: relative; }
@@ -101,9 +101,9 @@ nav a:first-child { font-family: Cinzel, serif; color: var(--gold); padding-left
 	.spot { padding: 4px 6px 3px; border-radius: 6px; font-size: 10.5px; white-space: normal; text-align: center; width: max-content; max-width: 92px; } .spot small { font-size: 10.5px; white-space: nowrap; } .deep .spot { max-width: none; font-size: 13px; padding: 5px 9px 4px; } .deep .spot small { font-size: 13px; } }
 </style>
 <section id="world"><div class="in"><h2>Eleven regions, above and below</h2><p class="lead">Every region has its own map, built by hand, with fast travel crystals to unlock along the way. Tap a name to read about it.</p></div>
-	<div class="map" id="map"><img src="art/map.jpg?v=53807427" width="2600" height="1900" alt="Map of the Vale, from Mirefen in the southwest to Blackglass Basin in the northeast"></div>
+	<div class="map" id="map"><img src="art/map.jpg?v=c3148a51" width="2600" height="1900" alt="Map of the Vale, from Mirefen in the southwest to Blackglass Basin in the northeast"></div>
 	<div class="under"><div class="floor"><h3>The Deep</h3><p>Under Blackglass Basin there is another country. The town of Deepwell is the way in, and Lowsky is as far down as anyone has gone.</p></div>
-	<div class="map deep" id="map-deep"><img src="art/deep.jpg?v=53807427" width="2000" height="1556" loading="lazy" alt="Map of the Deep, with Deepwell, Bellwalk, Silt Orchard and Lowsky"></div>
+	<div class="map deep" id="map-deep"><img src="art/deep.jpg?v=c3148a51" width="2000" height="1556" loading="lazy" alt="Map of the Deep, with Deepwell, Bellwalk, Silt Orchard and Lowsky"></div>
 	<div class="in places" id="places"></div></div>
 </section>
 
@@ -184,6 +184,7 @@ nav a:first-child { font-family: Cinzel, serif; color: var(--gold); padding-left
 #dungeons { background: var(--night); }
 .delves { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 56px; margin-top: 22px; }
 .delve { border-top: 2px solid var(--line); padding-top: 18px; }
+.delve video { display: block; width: 100%; height: auto; aspect-ratio: 2; object-fit: cover; border-radius: 8px; }
 .delve .who { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; padding: 14px 8px 12px; border-radius: 10px; background: radial-gradient(ellipse at 50% 85%, #23365f, transparent 72%); }
 .delve .who figure { margin: 0; text-align: center; width: 144px; } .delve .who .px { margin: 0 auto; } .delve figcaption { font-size: 15px; line-height: 1.2; color: var(--gold); }
 .delve h4 { font: 700 23px/1.2 Cinzel, serif; margin: 16px 0 2px; } .delve small { display: block; font-size: 16px; font-weight: 700; color: var(--coral); margin-bottom: 8px; } .delve p { color: var(--soft); margin: 0 0 8px; } .delve p b { color: var(--ink); }
@@ -264,7 +265,7 @@ $('cap').textContent = GAME.cap;
 
 // World
 for (const [id, z] of Object.entries(GAME.zones)) {
-	$('places').insertAdjacentHTML('beforeend', `<div id="place-${id}"><video poster="art/place-${id}.jpg?v=53807427" src="art/place-${id}.mp4?v=53807427" width="900" height="450" muted loop playsinline preload="none" aria-label="${esc(z.name)} in the game"></video><b>${esc(z.name)}</b><small>${esc(z.levels)}</small><p>${ABOUT[id] || ''}</p></div>`);
+	$('places').insertAdjacentHTML('beforeend', `<div id="place-${id}"><video poster="art/place-${id}.jpg?v=c3148a51" src="art/place-${id}.mp4?v=c3148a51" width="900" height="450" muted loop playsinline preload="none" aria-label="${esc(z.name)} in the game"></video><b>${esc(z.name)}</b><small>${esc(z.levels)}</small><p>${ABOUT[id] || ''}</p></div>`);
 	if (z.x == null) continue;
 	const b = document.createElement('button');
 	b.className = 'spot'; b.style.cssText = `top:${z.y}%;--x:${z.x}`; b.innerHTML = `${esc(z.name)}<small>${esc(z.levels)}</small>`;
@@ -278,7 +279,7 @@ for (const [id, z] of Object.entries(GAME.zones)) {
 // The pictures move only while they are on screen. Without this they stay still pictures.
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const watch = (what, on) => new IntersectionObserver(list => list.forEach(e => on(e.target, e.isIntersecting)), { rootMargin: '80px' }).observe(what);
-if (!still) document.querySelectorAll('.places video').forEach(v => { v.muted = true; watch(v, (el, seen) => { if (seen) el.play().catch(() => {}); else el.pause(); }); });
+
 
 // The braziers sit on the painted ones behind the logo, whatever the window size.
 const fire = $('fire'), scene = fire.firstElementChild;
@@ -346,16 +347,18 @@ const DELVES = {
 		{ name: 'The First Pump', kind: 'Levels 34 to 35', who: ['The First Shift', 'The Gauge', 'The First Pump'], text: 'Three floors under Saltwell in Lowsky, open after Two Keys in Chapter 20. Everything down there keeps the same count: tap, tap, wait.', loot: 'A new piece of the Listener’s Set on your first clear and a 40% chance after that. Each clear also gives a trophy for crafting it.' }
 	],
 	raids: [
-		{ name: 'Assault on the Ashen Fortress', kind: '6 to 12 players', who: ['The Ashen King'], text: 'Hold both outposts, break three cores within 30 seconds and take the throne room. Stand on the seals together to break his ward.', loot: 'A chance at all four pieces of his look, and a separate 5% chance at Pyrewing, a flying mount.' },
-		{ name: 'Sunken Vault', kind: '3 to 5 players', who: ['The Drowned Sovereign'], text: 'Defeat the Drowned Sovereign as the tide rises. Then hold the wheels, lift the chest and get everyone to the east boat. Whoever carries it cannot fight.', loot: 'Bonus XP and gold if you never lose the chest.' },
-		{ name: 'Siege of the Fallen Watch', kind: 'Any number of players', who: [], text: 'Defend the west and east gates through three waves. If one breaks, fall back and hold the courtyard.', loot: 'Watchkeeper’s Greaves and a Watchfire Shard for keeping both gates standing.' },
-		{ name: 'Emberrock Mine Rescue', kind: 'Alone or with a party', who: [], text: 'Clear the mine passages and lead four trapped miners out alive.', loot: 'Your payout grows with every miner you save. All four earn the Ashfang Daggers.' }
+		{ name: 'Assault on the Ashen Fortress', place: 'raid_ashen', kind: '6 to 12 players', who: ['The Ashen King'], text: 'Hold both outposts, break three cores within 30 seconds and take the throne room. Stand on the seals together to break his ward.', loot: 'A chance at all four pieces of his look, and a separate 5% chance at Pyrewing, a flying mount.' },
+		{ name: 'Sunken Vault', place: 'raid_vault', kind: '3 to 5 players', who: ['The Drowned Sovereign'], text: 'Defeat the Drowned Sovereign as the tide rises. Then hold the wheels, lift the chest and get everyone to the east boat. Whoever carries it cannot fight.', loot: 'Bonus XP and gold if you never lose the chest.' },
+		{ name: 'Siege of the Fallen Watch', place: 'raid_siege', kind: 'Any number of players', who: [], text: 'Defend the west and east gates through three waves. The ground outside a gate glows red while enemies are breaking it. If one falls, hold the beacon in the courtyard.', loot: 'Watchkeeper’s Greaves and a Watchfire Shard for keeping both gates standing.' },
+		{ name: 'Emberrock Mine Rescue', place: 'raid_mine', kind: 'Alone or with a party', who: [], text: 'Clear the mine passages and lead four trapped miners out alive.', loot: 'Your payout grows with every miner you save. All four earn the Ashfang Daggers.' }
 	]
 };
 for (const [id, list] of Object.entries(DELVES)) $(id).innerHTML = list.map(d => {
-	const who = d.who.map(n => GAME.foes.find(f => f.name === n)).filter(f => f && f.art != null);
-	return `<article class="delve">${who.length ? `<div class="who">${who.map(f => `<figure>${pic('foes', f.art, 144)}<figcaption>${esc(f.name)}</figcaption></figure>`).join('')}</div>` : ''}<h4>${esc(d.name)}</h4><small>${esc(d.kind)}</small><p>${esc(d.text)}</p><p><b>Rewards</b> ${esc(d.loot)}</p></article>`;
+	const id = d.place, who = d.who.map(n => GAME.foes.find(f => f.name === n)).filter(f => f && f.art != null);
+	return `<article class="delve">${id ? `<video poster="art/place-${id}.jpg?v=c3148a51" src="art/place-${id}.mp4?v=c3148a51" width="900" height="450" muted loop playsinline preload="none" aria-label="${esc(d.name)} in the game"></video>` : ''}${who.length ? `<div class="who">${who.map(f => `<figure>${pic('foes', f.art, 144)}<figcaption>${esc(f.name)}</figcaption></figure>`).join('')}</div>` : ''}<h4>${esc(d.name)}</h4><small>${esc(d.kind)}</small><p>${esc(d.text)}</p><p><b>Rewards</b> ${esc(d.loot)}</p></article>`;
 }).join('');
+
+if (!still) document.querySelectorAll('.places video, .delve video').forEach(v => { v.muted = true; watch(v, (el, seen) => { if (seen) el.play().catch(() => {}); else el.pause(); }); });
 
 // Professions. The numbers, pictures and recipes come from the game. This is only how each one plays.
 const BENCH = 'Artisans’ Hall in Haven, Deepwell Works or the Glasslanding camp in Lowsky';
