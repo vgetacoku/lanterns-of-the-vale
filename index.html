@@ -215,7 +215,7 @@ footer { background: var(--night); padding: 34px 0 46px; color: var(--soft); }
 </style>
 <section id="adventures"><div class="in"><h2>What there is to do</h2>
 	<div class="big">
-		<article><div data-foe="The Hollow Commander"></div><div><h3>The Hollow March</h3><small>World event in Haven Vale, any level</small><p>Every 90 minutes the dead march on Haven. Hold the gates, repair the barricades and bring down the Hollow Commander. Healing and repairs count toward your rank too.</p></div></article>
+		<article><div data-foe="Old Reveille"></div><div><h3>The Late Muster</h3><small>World event in Haven Vale, any level</small><p>Every 90 minutes the dead march on Haven. Hold the gates, repair the barricades and bring down Old Reveille. Healing and repairs count toward your rank too.</p></div></article>
 		<article><div data-foe="Line Angler"></div><div><h3>Skyfall</h3><small>Regional event in Lowsky, level 28</small><p>Every 90 minutes a pane breaks over the Long Shallows. Dodge the falling glass and pick up the pieces, then fish the dark ripples while the lake floods in. A second Heron comes with the water.</p></div></article>
 		<article><div data-foe="Varkhul, the Cinderhorn"></div><div><h3>Varkhul, the Cinderhorn</h3><small>World boss in the Slag Basin, level 22</small><p>Everyone who fights rolls for their own loot, including the Cinderhorn Warplate and a 1% chance at the Slag Ram mount.</p></div></article>
 	</div>
@@ -226,7 +226,7 @@ footer { background: var(--night); padding: 34px 0 46px; color: var(--soft); }
 </div></section>
 <footer><div class="in"><p>Lanterns of the Vale is still in development, with a level cap of <span id="cap"></span> for now. Stats and drop chances come straight from the current game files and can change.</p></div></footer>
 
-<script src="data.js?v=66b7abb2"></script>
+<script src="data.js?v=783c8a61"></script>
 <script>
 {
 const CLASSES = [
@@ -239,7 +239,7 @@ const CLASSES = [
 ];
 const ABOUT = {
 	haven: 'The starting valley, with the town of Haven, Sunfield Farms and Mirror Lake.',
-	whisperwood: 'A dark forest full of wolves and spiders. The Hollow Roots dungeon is to the west.',
+	whisperwood: 'A dark forest full of wolves and spiders. The Sapcellar dungeon is to the west.',
 	mirefen: 'A swamp under green fog, home to toads, leeches and the Bog Witch.',
 	emberrock: 'Black rock and lava. Bandits and imps hold the camps, and Varkhul waits in the Slag Basin.',
 	fallen_watch: 'A ruined keep where the old watchmen never stopped patrolling.',
@@ -329,7 +329,7 @@ $('more').onclick = () => { shown = Infinity; showItems(); };
 showItems();
 
 // Enemies
-const order = [...Object.values(GAME.zones).map(z => z.name), 'World boss', 'Hollow March', 'Hollow Roots', 'Blackglass Cistern', 'The First Pump', 'Ashen Fortress', 'Sunken Vault'];
+const order = [...Object.values(GAME.zones).map(z => z.name), 'World boss', 'Late Muster', 'Sapcellar', 'Blackglass Cistern', 'The First Pump', 'The Stokehold', 'Sunken Vault'];
 for (const place of order) {
 	const list = GAME.foes.filter(f => f.place === place).sort((a, b) => a.boss - b.boss);
 	if (list.length) $('foes').insertAdjacentHTML('beforeend', `<h3 class="zone">${esc(place)}</h3><div class="foes">` + list.map(f => {
@@ -342,15 +342,15 @@ document.querySelectorAll('[data-foe]').forEach(e => { const f = GAME.foes.find(
 // Dungeons and raids. The bosses' pictures and levels come from the game.
 const DELVES = {
 	delves: [
-		{ name: 'Hollow Roots', kind: 'Levels 9 to 13', who: ['Amberback Matriarch', 'Vesper, the Lanternwing', 'Mother Rotbloom'], text: 'A cave of roots and sap west of Whisperwood Post. Destroy three Rot Hearts and beat two guardians to open the way to Mother Rotbloom.', loot: 'Your class weapon, guaranteed by the fifth clear, and a Rotbloom Core every time.' },
+		{ name: 'Sapcellar', kind: 'Levels 9 to 13', who: ['Amberback Matriarch', 'Vesper, the Lanternwing', 'Old Mother Leafmould'], text: 'A cave of roots and sap west of Tattlewood Post. Destroy three Rot Hearts and beat two guardians to open the way to Old Mother Leafmould.', loot: 'Your class weapon, guaranteed by the fifth clear, and a Leafmould Core every time.' },
 		{ name: 'Blackglass Cistern', kind: 'Levels 23 to 26', who: ['The Dredgemaster', 'The Glass Widow', 'The First Vessel'], text: 'The flooded pumps under Blackglass Basin. Drain the settling tanks, break through the filter beds and get up the Dry Pipe before the water comes back down. Three bleed valves lead to one more fight.', loot: 'The next piece of the Tidebound set with each clear, and a look for each of your first three.' },
 		{ name: 'The First Pump', kind: 'Levels 34 to 35', who: ['The First Shift', 'The Gauge', 'The First Pump'], text: 'Three floors under Saltwell in Lowsky, open after Two Keys in Chapter 20. Everything down there keeps the same count: tap, tap, wait.', loot: 'A new piece of the Listener’s Set on your first clear and a 40% chance after that. Each clear also gives a trophy for crafting it.' }
 	],
 	raids: [
-		{ name: 'Assault on the Ashen Fortress', place: 'raid_ashen', kind: '6 to 12 players', who: ['The Ashen King'], text: 'Hold both outposts, break three cores within 30 seconds and take the throne room. Stand on the seals together to break his ward.', loot: 'A chance at all four pieces of his look, and a separate 5% chance at Pyrewing, a flying mount.' },
+		{ name: 'Assault on the Stokehold', place: 'raid_ashen', kind: '6 to 12 players', who: ['The Bellows King'], text: 'Hold both outposts, break three cores within 30 seconds and take the throne room. Stand on the seals together to break his ward.', loot: 'A chance at all four pieces of his look, and a separate 5% chance at Flue, a flying mount.' },
 		{ name: 'Sunken Vault', place: 'raid_vault', kind: '3 to 5 players', who: ['The Drowned Sovereign'], text: 'Defeat the Drowned Sovereign as the tide rises. Then hold the wheels, lift the chest and get everyone to the east boat. Whoever carries it cannot fight.', loot: 'Bonus XP and gold if you never lose the chest.' },
-		{ name: 'Siege of the Fallen Watch', place: 'raid_siege', kind: 'Any number of players', who: [], text: 'Defend the west and east gates through three waves. The ground outside a gate glows red while enemies are breaking it. If one falls, hold the beacon in the courtyard.', loot: 'Watchkeeper’s Greaves and a Watchfire Shard for keeping both gates standing.' },
-		{ name: 'Emberrock Mine Rescue', place: 'raid_mine', kind: 'Alone or with a party', who: [], text: 'Clear the mine passages and lead four trapped miners out alive.', loot: 'Your payout grows with every miner you save. All four earn the Ashfang Daggers.' }
+		{ name: 'Siege of Latewatch', place: 'raid_siege', kind: 'Any number of players', who: [], text: 'Defend the west and east gates through three waves. The ground outside a gate glows red while enemies are breaking it. If one falls, hold the beacon in the courtyard.', loot: 'Watchkeeper’s Greaves and a Watchfire Shard for keeping both gates standing.' },
+		{ name: 'Clinkerfell Mine Rescue', place: 'raid_mine', kind: 'Alone or with a party', who: [], text: 'Clear the mine passages and lead four trapped miners out alive.', loot: 'Your payout grows with every miner you save. All four earn the Soot Collar Daggers.' }
 	]
 };
 for (const [id, list] of Object.entries(DELVES)) $(id).innerHTML = list.map(d => {
@@ -364,7 +364,7 @@ if (!still) document.querySelectorAll('.places video, .delve video').forEach(v =
 const BENCH = 'Artisans’ Hall in Haven, Deepwell Works or the Glasslanding camp in Lowsky';
 const TRADES = [
 	{ id: 'fishing', name: 'Fishing', kind: 'Gathering', color: '#8eddeb', say: 'Cast into any lake or river and reel in whatever takes the bait.', how: ['Buy a rod from <b>Finn at Mirror Lake</b>, hold it and face the water.', 'Cast with your Heavy Attack key, then press it again when a fish bites.', 'Tap the key while the marker is inside the green zone until the fish is in your hands.'], tip: 'Rare fish bite more often at night and in the rain.' },
-	{ id: 'logging', name: 'Woodcutting', kind: 'Gathering', color: '#a5d899', say: 'Fell trees across the Vale for the wood your gear upgrades need.', how: ['Buy an Iron Hatchet at the <b>Ironbrand Armory</b> and hold it.', 'Face a tree and press your Heavy Attack key to chop until it falls.', 'Take the logs to the Ironbrand Armory to upgrade your gear.'], tip: 'Trees grow back. Mara in Whisperwood sells the better hatchets.' },
+	{ id: 'logging', name: 'Woodcutting', kind: 'Gathering', color: '#a5d899', say: 'Fell trees across the Vale for the wood your gear upgrades need.', how: ['Buy an Iron Hatchet at the <b>Ironbrand Armory</b> and hold it.', 'Face a tree and press your Heavy Attack key to chop until it falls.', 'Take the logs to the Ironbrand Armory to upgrade your gear.'], tip: 'Trees grow back. Mara in Tattlewood sells the better hatchets.' },
 	{ id: 'mining', name: 'Mining', kind: 'Gathering', color: '#e5b897', say: 'Track down hidden copper veins, then crush and smelt what you dig out.', how: ['Buy an Iron Pickaxe at the <b>Ironbrand Armory</b>.', 'Look for copper veins off the roads, beside cliffs, boulders and trees. They are not on the map.', `Crush the rock into ore and smelt it into bars at an ore crusher in ${BENCH}.`], tip: t => 'Veins are hidden in ' + t.places + '.' },
 	{ id: 'blacksmithing', name: 'Blacksmithing', kind: 'Crafting', color: '#ffa867', say: 'Hammer copper bars and regional materials into weapons, armor and artifacts.', how: ['Buy a Smithing Hammer at the <b>Ironbrand Armory</b>.', 'Smelt copper bars at an ore crusher and collect materials from monsters.', `Work at the forge in ${BENCH}.`, 'Getting a piece of gear once teaches you its pattern for good, and beating a boss teaches all of its pieces.', 'Craft it with random bonus stats, or pay more and add a boss trophy to pick one yourself.', 'Reroll a bonus on anything you crafted. You see the new roll first, then keep the one you like. The price goes up each time.'], tip: 'Your best hammer comes out by itself.' },
 	{ id: 'alchemy', name: 'Alchemy', kind: 'Crafting', color: '#b5e384', say: 'Brew potions, tonics and a lantern that saves your life.', how: ['Buy a Stirring Ladle at the <b>Ironbrand Armory</b>.', 'Collect kelp, sap, reeds and other materials from monsters.', `Brew up to ten at once at the brewing table in ${BENCH}.`], tip: 'Each kind of potion has its own cooldown, so carry more than one.' },
@@ -389,7 +389,7 @@ function showTrade(id) {
 	const t = TRADES.find(t => t.id === id), g = GAME.trades[id];
 	document.querySelectorAll('#trades button').forEach(b => { b.classList.toggle('on', b.dataset.id === id); b.setAttribute('aria-selected', b.dataset.id === id); });
 	$('trade').style.setProperty('--c', t.color);
-	const section = ([n, list], i) => `<div class="made"><h4>${esc(n)}</h4>${n === 'Boss trophies' ? '<p>Every kill or clear gives you one. They stay in your profession pouch and can’t be traded, except Rotbloom Cores, which go in your bag.</p>' : i ? '' : `<p>${typeof t.tip === 'function' ? esc(t.tip(g)) : t.tip}</p>`}<div class="goods">${list.map(good).join('')}</div></div>`;
+	const section = ([n, list], i) => `<div class="made"><h4>${esc(n)}</h4>${n === 'Boss trophies' ? '<p>Every kill or clear gives you one. They stay in your profession pouch and can’t be traded, except Leafmould Cores, which go in your bag.</p>' : i ? '' : `<p>${typeof t.tip === 'function' ? esc(t.tip(g)) : t.tip}</p>`}<div class="goods">${list.map(good).join('')}</div></div>`;
 	$('trade').innerHTML = `<div class="trade"><div><h3>${t.name}</h3><p class="say">${t.say}</p><ol>${t.how.map(h => `<li>${h}</li>`).join('')}</ol></div>
 		<div><h4>Perks</h4><dl class="perks">${g.perks.map(([l, n, x]) => `<dt>${l}</dt><dd>${n ? `<b>${esc(n)}.</b> ` : ''}${esc(x)}</dd>`).join('')}</dl></div></div>` +
 		section(g.lists[0], 0) +
