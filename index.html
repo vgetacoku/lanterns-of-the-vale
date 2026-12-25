@@ -11,7 +11,7 @@
 <meta property="og:title" content="Lanterns of the Vale">
 <meta property="og:description" content="An online fantasy RPG with six classes, a searchable item codex, a world map and every boss.">
 <meta property="og:url" content="https://vgetacoku.github.io/lanterns-of-the-vale/">
-<meta property="og:image" content="https://vgetacoku.github.io/lanterns-of-the-vale/art/dusk.jpg?v=e6304ec6">
+<meta property="og:image" content="https://vgetacoku.github.io/lanterns-of-the-vale/art/dusk.jpg?v=4b215629">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0f1a33">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Alegreya+Sans:wght@400;500;700&display=swap">
@@ -44,7 +44,7 @@ nav a { flex: none; padding: 0 14px; line-height: 54px; text-decoration: none; f
 nav a:hover, nav a.on { color: var(--gold); }
 nav a:first-child { font-family: Cinzel, serif; color: var(--gold); padding-left: 0; }
 @media (max-width: 640px) { nav a:first-child { display: none; } nav .in { padding: 0 4px; } }
-#top { position: relative; padding: 0; min-height: min(820px, 92vh); display: flex; flex-direction: column; background: #0d1730 url(art/dusk.jpg?v=e6304ec6) center 62% / cover; }
+#top { position: relative; padding: 0; min-height: min(820px, 92vh); display: flex; flex-direction: column; background: #0d1730 url(art/dusk.jpg?v=4b215629) center 62% / cover; }
 #top::after { content: ""; position: absolute; inset: auto 0 0; height: 42%; background: linear-gradient(transparent, var(--night)); }
 #top .in { position: relative; z-index: 1; width: 100%; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 24px; padding-top: 3vh; padding-bottom: 36px; text-align: center; }
 #top h1 { position: relative; }
@@ -101,9 +101,9 @@ nav a:first-child { font-family: Cinzel, serif; color: var(--gold); padding-left
 	.spot { padding: 4px 6px 3px; border-radius: 6px; font-size: 10.5px; white-space: normal; text-align: center; width: max-content; max-width: 92px; } .spot small { font-size: 10.5px; white-space: nowrap; } .deep .spot { max-width: none; font-size: 13px; padding: 5px 9px 4px; } .deep .spot small { font-size: 13px; } }
 </style>
 <section id="world"><div class="in"><h2>Eleven regions, above and below</h2><p class="lead">Every region has its own map, built by hand, with fast travel crystals to unlock along the way. Tap a name to read about it.</p></div>
-	<div class="map" id="map"><img src="art/map.jpg?v=e6304ec6" width="2600" height="1900" alt="Map of the Vale, from Mirefen in the southwest to Blackglass Basin in the northeast"></div>
+	<div class="map" id="map"><img src="art/map.jpg?v=4b215629" width="2600" height="1900" alt="Map of the Vale, from Mirefen in the southwest to Blackglass Basin in the northeast"></div>
 	<div class="under"><div class="floor"><h3>The Deep</h3><p>Under Blackglass Basin there is another country. The town of Deepwell is the way in, and Lowsky is as far down as anyone has gone.</p></div>
-	<div class="map deep" id="map-deep"><img src="art/deep.jpg?v=e6304ec6" width="2000" height="1556" loading="lazy" alt="Map of the Deep, with Deepwell, Bellwalk, Silt Orchard and Lowsky"></div>
+	<div class="map deep" id="map-deep"><img src="art/deep.jpg?v=4b215629" width="2000" height="1556" loading="lazy" alt="Map of the Deep, with Deepwell, Bellwalk, Silt Orchard and Lowsky"></div>
 	<div class="in places" id="places"></div></div>
 </section>
 
@@ -220,12 +220,12 @@ footer { background: var(--night); padding: 34px 0 46px; color: var(--soft); }
 	</div>
 	<div class="list">
 		<div><h3>Player against player</h3><dl><dt>Outpost Clash</dt><dd>Azure against Crimson. Hold outposts, bring Lumen to your font to summon a Vale Brute, and race to 1,000 points.</dd></dl></div>
-		<div><h3>Between fights</h3><dl><dt>Wardrobe</dt><dd>Wear any look you have collected over your real gear without losing its bonuses.</dd><dt>Guilds</dt><dd>Start or join a guild, share a bank and build up your own stronghold.</dd><dt>Mounts and companions</dt><dd>Ride across the Vale, sail your own skiff and bring a pet along.</dd></dl></div>
+		<div><h3>Between fights</h3><dl><dt>Wardrobe</dt><dd>Wear any look you have collected over your real gear without losing its bonuses.</dd><dt>Guilds</dt><dd>Start or join a guild, share a bank and build up your own stronghold.</dd><dt>Mounts and companions</dt><dd>Ride across the Vale, sail your own skiff and bring a pet along. You can give your pet its own name.</dd></dl></div>
 	</div>
 </div></section>
 <footer><div class="in"><p>Lanterns of the Vale is still in development, with a level cap of <span id="cap"></span> for now. Stats and drop chances come straight from the current game files and can change.</p></div></footer>
 
-<script src="data.js?v=0ca5358f"></script>
+<script src="data.js?v=66b7abb2"></script>
 <script>
 {
 const CLASSES = [
@@ -264,7 +264,7 @@ $('cap').textContent = GAME.cap;
 
 // World
 for (const [id, z] of Object.entries(GAME.zones)) {
-	$('places').insertAdjacentHTML('beforeend', `<div id="place-${id}"><video poster="art/place-${id}.jpg?v=e6304ec6" src="art/place-${id}.mp4?v=e6304ec6" width="900" height="450" muted loop playsinline preload="none" aria-label="${esc(z.name)} in the game"></video><b>${esc(z.name)}</b><small>${esc(z.levels)}</small><p>${ABOUT[id] || ''}</p></div>`);
+	$('places').insertAdjacentHTML('beforeend', `<div id="place-${id}"><video poster="art/place-${id}.jpg?v=4b215629" src="art/place-${id}.mp4?v=4b215629" width="900" height="450" muted loop playsinline preload="none" aria-label="${esc(z.name)} in the game"></video><b>${esc(z.name)}</b><small>${esc(z.levels)}</small><p>${ABOUT[id] || ''}</p></div>`);
 	if (z.x == null) continue;
 	const b = document.createElement('button');
 	b.className = 'spot'; b.style.cssText = `top:${z.y}%;--x:${z.x}`; b.innerHTML = `${esc(z.name)}<small>${esc(z.levels)}</small>`;
@@ -343,7 +343,7 @@ const DELVES = {
 	delves: [
 		{ name: 'Hollow Roots', kind: 'Levels 9 to 13', who: ['Amberback Matriarch', 'Vesper, the Lanternwing', 'Mother Rotbloom'], text: 'A cave of roots and sap west of Whisperwood Post. Destroy three Rot Hearts and beat two guardians to open the way to Mother Rotbloom.', loot: 'Your class weapon, guaranteed by the fifth clear, and a Rotbloom Core every time.' },
 		{ name: 'Blackglass Cistern', kind: 'Levels 23 to 26', who: ['The Dredgemaster', 'The Glass Widow', 'The First Vessel'], text: 'The flooded pumps under Blackglass Basin. Drain the settling tanks, break through the filter beds and get up the Dry Pipe before the water comes back down. Three bleed valves lead to one more fight.', loot: 'The next piece of the Tidebound set with each clear, and a look for each of your first three.' },
-		{ name: 'The First Pump', kind: 'Levels 34 to 35', who: ['The First Shift', 'The Gauge', 'The First Pump'], text: 'Three floors under Saltwell in Lowsky, open after Two Keys in Chapter 20. Everything down there keeps the same count: tap, tap, wait.', loot: 'XP, gold and the end of Chapter 20.' }
+		{ name: 'The First Pump', kind: 'Levels 34 to 35', who: ['The First Shift', 'The Gauge', 'The First Pump'], text: 'Three floors under Saltwell in Lowsky, open after Two Keys in Chapter 20. Everything down there keeps the same count: tap, tap, wait.', loot: 'A new piece of the Listener’s Set on your first clear and a 40% chance after that. Each clear also gives a trophy for crafting it.' }
 	],
 	raids: [
 		{ name: 'Assault on the Ashen Fortress', kind: '6 to 12 players', who: ['The Ashen King'], text: 'Hold both outposts, break three cores within 30 seconds and take the throne room. Stand on the seals together to break his ward.', loot: 'A chance at all four pieces of his look, and a separate 5% chance at Pyrewing, a flying mount.' },
