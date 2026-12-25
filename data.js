@@ -332,7 +332,7 @@ var GAME = {
 {"name": "Late Digger", "place": "Late Muster", "level": null, "boss": 0, "drops": [], "art": 59},
 {"name": "Late Sergeant", "place": "Late Muster", "level": null, "boss": 0, "drops": [], "art": 60},
 {"name": "Old Reveille", "place": "Late Muster", "level": null, "boss": 1, "drops": [], "art": 61},
-{"name": "The Bellows King", "place": "The Stokehold", "level": [20, 20], "boss": 1, "drops": [], "art": 62},
+{"name": "The Bellows King", "place": "The Stokehold", "level": [20, 35], "boss": 1, "drops": [], "art": 62},
 {"name": "Old Ballast", "place": "Sunken Vault", "level": [16, 16], "boss": 1, "drops": [], "art": 63},
 {"name": "The Lamplighter", "place": "Bellwalk", "level": [26, 26], "boss": 1, "drops": [], "art": 64},
 {"name": "Mire Harp", "place": "Silt Orchard", "level": [27, 27], "boss": 1, "drops": [], "art": 65},
