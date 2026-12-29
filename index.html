@@ -11,7 +11,7 @@
 <meta property="og:title" content="Lanterns of the Vale">
 <meta property="og:description" content="An online fantasy RPG with six classes, a searchable item codex, a world map and every boss.">
 <meta property="og:url" content="https://vgetacoku.github.io/lanterns-of-the-vale/">
-<meta property="og:image" content="https://vgetacoku.github.io/lanterns-of-the-vale/art/dusk.jpg?v=757d7297">
+<meta property="og:image" content="https://vgetacoku.github.io/lanterns-of-the-vale/art/dusk.jpg?v=af5e82e8">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0f1a33">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Alegreya+Sans:wght@400;500;700&display=swap">
@@ -44,7 +44,7 @@ nav a { flex: none; padding: 0 14px; line-height: 54px; text-decoration: none; f
 nav a:hover, nav a.on { color: var(--gold); }
 nav a:first-child { font-family: Cinzel, serif; color: var(--gold); padding-left: 0; }
 @media (max-width: 640px) { nav a:first-child { display: none; } nav .in { padding: 0 4px; } }
-#top { position: relative; padding: 0; min-height: min(820px, 92vh); display: flex; flex-direction: column; background: #0d1730 url(art/dusk.jpg?v=757d7297) center 62% / cover; }
+#top { position: relative; padding: 0; min-height: min(820px, 92vh); display: flex; flex-direction: column; background: #0d1730 url(art/dusk.jpg?v=af5e82e8) center 62% / cover; }
 #top::after { content: ""; position: absolute; inset: auto 0 0; height: 42%; background: linear-gradient(transparent, var(--night)); }
 #top .in { position: relative; z-index: 1; width: 100%; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 24px; padding-top: 3vh; padding-bottom: 36px; text-align: center; }
 #top h1 { position: relative; }
@@ -101,9 +101,9 @@ nav a:first-child { font-family: Cinzel, serif; color: var(--gold); padding-left
 	.spot { padding: 4px 6px 3px; border-radius: 6px; font-size: 10.5px; white-space: normal; text-align: center; width: max-content; max-width: 92px; } .spot small { font-size: 10.5px; white-space: nowrap; } .deep .spot { max-width: none; font-size: 13px; padding: 5px 9px 4px; } .deep .spot small { font-size: 13px; } }
 </style>
 <section id="world"><div class="in"><h2>Fourteen regions, above and below</h2><p class="lead">Every region has its own map, built by hand, with fast travel crystals to unlock along the way. Tap a name to read about it.</p></div>
-	<div class="map" id="map"><img src="art/map.jpg?v=757d7297" width="2600" height="1900" alt="Map of the Vale, from Mirefen in the southwest to Blackglass Basin in the northeast"></div>
+	<div class="map" id="map"><img src="art/map.jpg?v=af5e82e8" width="2600" height="1900" alt="Map of the Vale, from Mirefen in the southwest to Blackglass Basin in the northeast"></div>
 	<div class="under"><div class="floor"><h3>The Deep</h3><p>Under Blackglass Basin there is another country. The town of Deepwell is the way in, and Lowsky is as far down as anyone has gone.</p></div>
-	<div class="map deep" id="map-deep"><img src="art/deep.jpg?v=757d7297" width="2000" height="1556" loading="lazy" alt="Map of the Deep, with Deepwell, Bellwalk, Silt Orchard and Lowsky"></div>
+	<div class="map deep" id="map-deep"><img src="art/deep.jpg?v=af5e82e8" width="2000" height="1556" loading="lazy" alt="Map of the Deep, with Deepwell, Bellwalk, Silt Orchard and Lowsky"></div>
 	<div class="in places" id="places"></div></div>
 </section>
 
@@ -127,7 +127,7 @@ nav a:first-child { font-family: Cinzel, serif; color: var(--gold); padding-left
 @media (max-width: 760px) { .pick { grid-template-columns: repeat(3, minmax(0, 1fr)); } .hero { grid-template-columns: minmax(0, 1fr); } }
 </style>
 <section id="classes"><div class="in"><h2>Six classes</h2><p class="lead">Each one has its own weapon, skill tree, quests and gear. You can make more than one character.</p>
-	<figure class="lamps"><img src="art/place-lamp_room.jpg?v=757d7297" width="880" height="440" loading="lazy" alt="Six stone giants stand behind six lit lamps on dark water, one for each class"><figcaption>You choose in the game itself. Walk up to a lamp and the water shows who you could become. Borrow its weapon, read its story, then light your lantern from the one that feels like you. If you change your mind, Master Tobin takes you back once before level 10.</figcaption></figure>
+	<figure class="lamps"><img src="art/place-lamp_room.jpg?v=af5e82e8" width="880" height="440" loading="lazy" alt="Six stone giants stand behind six lit lamps on dark water, one for each class"><figcaption>You choose in the game itself. Walk up to a lamp and the water shows who you could become. Borrow its weapon, read its story, then light your lantern from the one that feels like you. If you change your mind, Master Tobin takes you back once before level 10.</figcaption></figure>
 	<div class="pick" id="pick" role="tablist"></div><div id="class"></div></div></section>
 
 <style>
@@ -230,7 +230,7 @@ footer { background: var(--night); padding: 34px 0 46px; color: var(--soft); }
 </div></section>
 <footer><div class="in"><p>Lanterns of the Vale is still in development, with a level cap of <span id="cap"></span> for now. Stats and drop chances come straight from the current game files and can change.</p></div></footer>
 
-<script src="data.js?v=d4d8bc7c"></script>
+<script src="data.js?v=1b9d4acd"></script>
 <script>
 {
 const CLASSES = [
@@ -249,7 +249,7 @@ const ABOUT = {
 	fallen_watch: 'A ruined keep where the old watchmen never stopped patrolling.',
 	tidebreak: 'Islands and open sea. Earn a skiff and sail out to the wreck.',
 	blackglass: 'Toll roads and sluices around a great reservoir, with the Cistern underneath.',
-	deepwell: 'A town built underground, with its own shops, forge and vault.',
+	deepwell: 'A town built around a giant well deep underground, with its own barber, tailor, jeweler, market, forge and vault.',
 	bellwalk: 'Hanging walkways and old machinery, where the Lamplighter still makes his rounds.',
 	silt_orchard: 'A drowned grove of glowing trees and strange music.',
 	ups: 'After Passed Down, meet Maren at Caravan Rest and follow the wheel ruts east. Three light attacks lift you one step. A heavy brings you down one. Try both at Stay Put before crossing to Tetherby. Bring Wyn the flock for Bobbin, a lamb on a string. Finish Many Hands for the Ropewalker coat.',
@@ -272,7 +272,7 @@ $('cap').textContent = GAME.cap;
 
 // World
 for (const [id, z] of Object.entries(GAME.zones)) {
-	$('places').insertAdjacentHTML('beforeend', `<div id="place-${id}">${['ups', 'turnaround', 'oldroad'].includes(id) ? `<img src="art/place-${id}.jpg?v=757d7297" style="width:100%;border-radius:8px" alt="The map of ${esc(z.name)}">` : `<video poster="art/place-${id}.jpg?v=757d7297" src="art/place-${id}.mp4?v=757d7297" width="900" height="450" muted loop playsinline preload="none" aria-label="${esc(z.name)} in the game"></video>`}<b>${esc(z.name)}</b><small>${esc(z.levels)}</small><p>${ABOUT[id] || ''}</p></div>`);
+	$('places').insertAdjacentHTML('beforeend', `<div id="place-${id}">${['ups', 'turnaround', 'oldroad'].includes(id) ? `<img src="art/place-${id}.jpg?v=af5e82e8" style="width:100%;border-radius:8px" alt="The map of ${esc(z.name)}">` : `<video poster="art/place-${id}.jpg?v=af5e82e8" src="art/place-${id}.mp4?v=af5e82e8" width="900" height="450" muted loop playsinline preload="none" aria-label="${esc(z.name)} in the game"></video>`}<b>${esc(z.name)}</b><small>${esc(z.levels)}</small><p>${ABOUT[id] || ''}</p></div>`);
 	if (z.x == null) continue;
 	const b = document.createElement('button');
 	b.className = 'spot'; b.style.cssText = `top:${z.y}%;--x:${z.x}`; b.innerHTML = `${esc(z.name)}<small>${esc(z.levels)}</small>`;
@@ -362,7 +362,7 @@ const DELVES = {
 };
 for (const [id, list] of Object.entries(DELVES)) $(id).innerHTML = list.map(d => {
 	const id = d.place, who = d.who.map(n => GAME.foes.find(f => f.name === n)).filter(f => f && f.art != null);
-	return `<article class="delve">${id ? `<video poster="art/place-${id}.jpg?v=757d7297" src="art/place-${id}.mp4?v=757d7297" width="900" height="450" muted loop playsinline preload="none" aria-label="${esc(d.name)} in the game"></video>` : ''}${who.length ? `<div class="who">${who.map(f => `<figure>${pic('foes', f.art, 144)}<figcaption>${esc(f.name)}</figcaption></figure>`).join('')}</div>` : ''}<h4>${esc(d.name)}</h4><small>${esc(d.kind)}</small><p>${esc(d.text)}</p><p><b>Rewards</b> ${esc(d.loot)}</p></article>`;
+	return `<article class="delve">${id ? `<video poster="art/place-${id}.jpg?v=af5e82e8" src="art/place-${id}.mp4?v=af5e82e8" width="900" height="450" muted loop playsinline preload="none" aria-label="${esc(d.name)} in the game"></video>` : ''}${who.length ? `<div class="who">${who.map(f => `<figure>${pic('foes', f.art, 144)}<figcaption>${esc(f.name)}</figcaption></figure>`).join('')}</div>` : ''}<h4>${esc(d.name)}</h4><small>${esc(d.kind)}</small><p>${esc(d.text)}</p><p><b>Rewards</b> ${esc(d.loot)}</p></article>`;
 }).join('');
 
 if (!still) document.querySelectorAll('.places video, .delve video').forEach(v => { v.muted = true; watch(v, (el, seen) => { if (seen) el.play().catch(() => {}); else el.pause(); }); });
@@ -376,7 +376,7 @@ const TRADES = [
 	{ id: 'blacksmithing', name: 'Blacksmithing', kind: 'Crafting', color: '#ffa867', say: 'Hammer copper bars and regional materials into weapons, armor and artifacts.', how: ['Buy a Smithing Hammer at the <b>Ironbrand Armory</b>.', 'Smelt copper bars at an ore crusher and collect materials from monsters.', `Work at the forge in ${BENCH}.`, 'Getting a piece of gear once teaches you its pattern for good, and beating a boss teaches all of its pieces.', 'Craft it with random bonus stats, or pay more and add a boss trophy to pick one yourself.', 'Reroll a bonus on anything you crafted. You see the new roll first, then keep the one you like. The price goes up each time.'], tip: 'Your best hammer comes out by itself.' },
 	{ id: 'alchemy', name: 'Alchemy', kind: 'Crafting', color: '#b5e384', say: 'Brew potions, tonics and a lantern that saves your life.', how: ['Buy a Stirring Ladle at the <b>Ironbrand Armory</b>.', 'Collect kelp, sap, reeds and other materials from monsters.', `Brew up to ten at once at the brewing table in ${BENCH}.`], tip: 'Each kind of potion has its own cooldown, so carry more than one.' },
 	{ id: 'salvaging', name: 'Salvaging', kind: 'Crafting', color: '#94dcc3', say: 'Turn what monsters leave behind, and the gear you have outgrown, into supplies.', how: ['Hunt at any regional camp. Monsters there have a 30% chance to drop a material, and regional bosses always drop two.', 'Buy a Pry Bar at the <b>Ironbrand Armory</b>.', `Take 3 matching materials, or 1 with 4 scrap, to a salvage bench in ${BENCH}.`], tip: t => 'Break down old gear for scrap too. ' + t.scrap.map(([r, n]) => cap(r) + ' gives ' + n).join(', ') + '. Scrap goes into every piece of gear you craft.' },
-	{ id: 'jewelcrafting', name: 'Jewelcrafting', kind: 'Crafting', color: '#dbb4fa', say: 'Cut rough gems for your gear, and craft rings and trinkets.', how: ['Talk to <b>Tibby in Haven</b> for 12 free Workshop Stock, and buy a Gem Mallet at the Ironbrand Armory.', 'Make Polished Stones, Copper Settings and Jeweler’s Polish, then fill Tibby’s first order for a rough gem.', 'Cut the gem, then have Tibby set it into your gear. That part works at any level.', 'Under <b>Rings and Trinkets</b> at Tibby’s bench, craft the ones you have found before. They get random bonus stats, or you pay more to pick one.'], tip: 'Each cut takes the rough gem and one each of Polished Stone, Copper Setting and Jeweler’s Polish. After that, a gem can be improved to Faceted at level 25, Refined at 50, Pristine at 75 and Signature at 100.' }
+	{ id: 'jewelcrafting', name: 'Jewelcrafting', kind: 'Crafting', color: '#dbb4fa', say: 'Cut rough gems for your gear, and craft rings and trinkets.', how: ['Talk to <b>Tibby in Haven</b> or <b>Hettie in Deepwell</b> for 12 free Workshop Stock, and buy a Gem Mallet at the Ironbrand Armory.', 'Make Polished Stones, Copper Settings and Jeweler’s Polish, then fill your first order for a rough gem.', 'Cut the gem, then have either jeweler set it into your gear. That part works at any level.', 'Under <b>Rings and Trinkets</b> at either jeweler’s bench, craft the ones you have found before. They get random bonus stats, or you pay more to pick one.'], tip: 'Each cut takes the rough gem and one each of Polished Stone, Copper Setting and Jeweler’s Polish. After that, a gem can be improved to Faceted at level 25, Refined at 50, Pristine at 75 and Signature at 100.' }
 ];
 $('ranks').innerHTML = [['Novice', 1], ['Apprentice', 10], ['Journeyman', 25], ['Expert', 50], ['Master', 75], ['Grandmaster', 100]].map(([n, l]) => `<span><b>${n}</b> level ${l}</span>`).join('');
 const emblem = id => `<svg viewBox="0 0 64 64" aria-hidden="true">${GAME.trades[id].emblem}</svg>`;
