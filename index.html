@@ -11,7 +11,7 @@
 <meta property="og:title" content="Lanterns of the Vale">
 <meta property="og:description" content="An online fantasy RPG with six classes, a searchable item codex, a world map and every boss.">
 <meta property="og:url" content="https://vgetacoku.github.io/lanterns-of-the-vale/">
-<meta property="og:image" content="https://vgetacoku.github.io/lanterns-of-the-vale/art/dusk.jpg?v=9cdf0564">
+<meta property="og:image" content="https://vgetacoku.github.io/lanterns-of-the-vale/art/dusk.jpg?v=ad473c1d">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0f1a33">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Alegreya+Sans:wght@400;500;700&display=swap">
@@ -44,7 +44,7 @@ nav a { flex: none; padding: 0 14px; line-height: 54px; text-decoration: none; f
 nav a:hover, nav a.on { color: var(--gold); }
 nav a:first-child { font-family: Cinzel, serif; color: var(--gold); padding-left: 0; }
 @media (max-width: 640px) { nav a:first-child { display: none; } nav .in { padding: 0 4px; } }
-#top { position: relative; padding: 0; min-height: min(820px, 92vh); display: flex; flex-direction: column; background: #0d1730 url(art/dusk.jpg?v=9cdf0564) center 62% / cover; }
+#top { position: relative; padding: 0; min-height: min(820px, 92vh); display: flex; flex-direction: column; background: #0d1730 url(art/dusk.jpg?v=ad473c1d) center 62% / cover; }
 #top::after { content: ""; position: absolute; inset: auto 0 0; height: 42%; background: linear-gradient(transparent, var(--night)); }
 #top .in { position: relative; z-index: 1; width: 100%; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 24px; padding-top: 3vh; padding-bottom: 36px; text-align: center; }
 #top h1 { position: relative; }
@@ -100,10 +100,10 @@ nav a:first-child { font-family: Cinzel, serif; color: var(--gold); padding-left
 @media (max-width: 760px) { .map { margin-top: 18px; } .map::before, .map::after { height: 26px; }
 	.spot { padding: 4px 6px 3px; border-radius: 6px; font-size: 10.5px; white-space: normal; text-align: center; width: max-content; max-width: 92px; } .spot small { font-size: 10.5px; white-space: nowrap; } .deep .spot { max-width: none; font-size: 13px; padding: 5px 9px 4px; } .deep .spot small { font-size: 13px; } }
 </style>
-<section id="world"><div class="in"><h2>Fourteen regions, above and below</h2><p class="lead">Every region has its own map, built by hand, with fast travel crystals to unlock along the way. Tap a name to read about it.</p></div>
-	<div class="map" id="map"><img src="art/map.jpg?v=9cdf0564" width="2600" height="1900" alt="Map of the Vale, from Mirefen in the southwest to Blackglass Basin in the northeast"></div>
+<section id="world"><div class="in"><h2>Sixteen regions, above and below</h2><p class="lead">Every region has its own map, built by hand, with fast travel crystals to unlock along the way. Tap a name to read about it.</p></div>
+	<div class="map" id="map"><img src="art/map.jpg?v=ad473c1d" width="2600" height="1900" alt="Map of the Vale, from Mirefen in the southwest to Blackglass Basin in the northeast"></div>
 	<div class="under"><div class="floor"><h3>The Deep</h3><p>Under Blackglass Basin there is another country. The town of Deepwell is the way in, and Lowsky is as far down as anyone has gone.</p></div>
-	<div class="map deep" id="map-deep"><img src="art/deep.jpg?v=9cdf0564" width="2000" height="1556" loading="lazy" alt="Map of the Deep, with Deepwell, Bellwalk, Silt Orchard and Lowsky"></div>
+	<div class="map deep" id="map-deep"><img src="art/deep.jpg?v=ad473c1d" width="2000" height="1556" loading="lazy" alt="Map of the Deep, with Deepwell, Bellwalk, Silt Orchard and Lowsky"></div>
 	<div class="in places" id="places"></div></div>
 </section>
 
@@ -127,7 +127,7 @@ nav a:first-child { font-family: Cinzel, serif; color: var(--gold); padding-left
 @media (max-width: 760px) { .pick { grid-template-columns: repeat(3, minmax(0, 1fr)); } .hero { grid-template-columns: minmax(0, 1fr); } }
 </style>
 <section id="classes"><div class="in"><h2>Six classes</h2><p class="lead">Each one has its own weapon, skill tree, quests and gear. You can make more than one character.</p>
-	<figure class="lamps"><img src="art/place-lamp_room.jpg?v=9cdf0564" width="880" height="440" loading="lazy" alt="Six stone giants stand behind six lit lamps on dark water, one for each class"><figcaption>You choose in the game itself. Walk up to a lamp and the water shows who you could become. Borrow its weapon, read its story, then light your lantern from the one that feels like you. If you change your mind, Master Tobin takes you back once before level 10.</figcaption></figure>
+	<figure class="lamps"><img src="art/place-lamp_room.jpg?v=ad473c1d" width="880" height="440" loading="lazy" alt="Six stone giants stand behind six lit lamps on dark water, one for each class"><figcaption>You choose in the game itself. Walk up to a lamp and the water shows who you could become. Borrow its weapon, read its story, then light your lantern from the one that feels like you. If you change your mind, Master Tobin takes you back once before level 10.</figcaption></figure>
 	<div class="pick" id="pick" role="tablist"></div><div id="class"></div></div></section>
 
 <style>
@@ -230,7 +230,7 @@ footer { background: var(--night); padding: 34px 0 46px; color: var(--soft); }
 </div></section>
 <footer><div class="in"><p>Lanterns of the Vale is still in development, with a level cap of <span id="cap"></span> for now. Stats and drop chances come straight from the current game files and can change.</p></div></footer>
 
-<script src="data.js?v=68581806"></script>
+<script src="data.js?v=3e3088a9"></script>
 <script>
 {
 const CLASSES = [
@@ -256,6 +256,7 @@ const ABOUT = {
 	turnaround: 'The clockwork under Tetherby that turns a whole river, built like a house for a giant. Ride the freight belts and the great wheel between its rooms, and find out who has been signing for every delivery. The way in is the Weighhouse cellar, from level 38.',
 	oldroad: 'The road out of Haven that nobody has walked in years. Follow Wilf from one coach stop to the next, light the lamps and wake up the villages along the way. At the end of it an evening has been waiting far too long to be let go. It opens at level 40, after The Turnaround.',
 	mere: 'A town of glassmakers on the far side of a window. Lift what you see in one pane, set it down in another, and open the four glass bridges to the Rose in the middle of the lake. Crown House and The Catch wait at the north end. The way in is by the mill on Old Sunfield Road, from level 42.',
+	muffle: 'A snowed-in fell behind the back gate of Latewatch, where one village has kept a single trail of giant footprints open for three hundred years. Your own prints last twenty seconds. You can run back along them, and so can everything else. The Size of It waits at the last print. The way in opens with Chapter 25, from level 44.',
 	lowsky: 'A floor of glass and salt with stars underneath it. The stair down from Silt Orchard opens once you finish Chapter 18.'
 };
 const RARITY = { common: '#c3cbd9', uncommon: '#6fdc7a', rare: '#6cb4ff', epic: '#c48bff', legendary: '#ff8c1a' };
@@ -273,7 +274,7 @@ $('cap').textContent = GAME.cap;
 
 // World
 for (const [id, z] of Object.entries(GAME.zones)) {
-	$('places').insertAdjacentHTML('beforeend', `<div id="place-${id}">${['ups', 'turnaround', 'oldroad', 'mere'].includes(id) ? `<img src="art/place-${id}.jpg?v=9cdf0564" style="width:100%;border-radius:8px" alt="The map of ${esc(z.name)}">` : `<video poster="art/place-${id}.jpg?v=9cdf0564" src="art/place-${id}.mp4?v=9cdf0564" width="900" height="450" muted loop playsinline preload="none" aria-label="${esc(z.name)} in the game"></video>`}<b>${esc(z.name)}</b><small>${esc(z.levels)}</small><p>${ABOUT[id] || ''}</p></div>`);
+	$('places').insertAdjacentHTML('beforeend', `<div id="place-${id}">${['ups', 'turnaround', 'oldroad', 'mere', 'muffle'].includes(id) ? `<img src="art/place-${id}.jpg?v=ad473c1d" style="width:100%;border-radius:8px" alt="The map of ${esc(z.name)}">` : `<video poster="art/place-${id}.jpg?v=ad473c1d" src="art/place-${id}.mp4?v=ad473c1d" width="900" height="450" muted loop playsinline preload="none" aria-label="${esc(z.name)} in the game"></video>`}<b>${esc(z.name)}</b><small>${esc(z.levels)}</small><p>${ABOUT[id] || ''}</p></div>`);
 	if (z.x == null) continue;
 	const b = document.createElement('button');
 	b.className = 'spot'; b.style.cssText = `top:${z.y}%;--x:${z.x}`; b.innerHTML = `${esc(z.name)}<small>${esc(z.levels)}</small>`;
@@ -363,7 +364,7 @@ const DELVES = {
 };
 for (const [id, list] of Object.entries(DELVES)) $(id).innerHTML = list.map(d => {
 	const id = d.place, who = d.who.map(n => GAME.foes.find(f => f.name === n)).filter(f => f && f.art != null);
-	return `<article class="delve">${id ? `<video poster="art/place-${id}.jpg?v=9cdf0564" src="art/place-${id}.mp4?v=9cdf0564" width="900" height="450" muted loop playsinline preload="none" aria-label="${esc(d.name)} in the game"></video>` : ''}${who.length ? `<div class="who">${who.map(f => `<figure>${pic('foes', f.art, 144)}<figcaption>${esc(f.name)}</figcaption></figure>`).join('')}</div>` : ''}<h4>${esc(d.name)}</h4><small>${esc(d.kind)}</small><p>${esc(d.text)}</p><p><b>Rewards</b> ${esc(d.loot)}</p></article>`;
+	return `<article class="delve">${id ? `<video poster="art/place-${id}.jpg?v=ad473c1d" src="art/place-${id}.mp4?v=ad473c1d" width="900" height="450" muted loop playsinline preload="none" aria-label="${esc(d.name)} in the game"></video>` : ''}${who.length ? `<div class="who">${who.map(f => `<figure>${pic('foes', f.art, 144)}<figcaption>${esc(f.name)}</figcaption></figure>`).join('')}</div>` : ''}<h4>${esc(d.name)}</h4><small>${esc(d.kind)}</small><p>${esc(d.text)}</p><p><b>Rewards</b> ${esc(d.loot)}</p></article>`;
 }).join('');
 
 if (!still) document.querySelectorAll('.places video, .delve video').forEach(v => { v.muted = true; watch(v, (el, seen) => { if (seen) el.play().catch(() => {}); else el.pause(); }); });
